@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,30 +8,35 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;color:#12344a;background:#f5fbff;line-height:1.6}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:white}
-.logo{font-size:22px;font-weight:800;color:#087da8;letter-spacing:1px}
-nav a{margin-left:18px;text-decoration:none;color:#31566b;font-size:14px}
-.hero{padding:75px 7%;background:linear-gradient(135deg,#063b68,#078bb5);color:white;text-align:center}
-.hero h1{font-size:clamp(36px,7vw,60px);line-height:1.1;margin-bottom:20px}
-.hero p{max-width:650px;margin:0 auto 28px;color:#e2f6ff}
-.btn{display:inline-block;background:#fff;color:#087da8;padding:13px 25px;border-radius:30px;text-decoration:none;font-weight:bold}
-section{padding:65px 7%;text-align:center}
-h2{font-size:30px;margin-bottom:12px;color:#07577e}
-.intro{max-width:680px;margin:0 auto 35px;color:#587184}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
-.card{background:white;padding:28px 20px;border-radius:18px;box-shadow:0 8px 25px #0a456018}
-.card h3{color:#087da8;font-size:20px}
-.price{font-size:32px;font-weight:bold;margin:15px 0;color:#123f5b}
-.card p{font-size:14px;color:#61798a}
-.card button{margin-top:20px;border:0;background:#087da8;color:white;padding:12px 24px;border-radius:25px;font-weight:bold}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:white;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:800;color:#087da8}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#31566b;text-decoration:none;font-size:14px}
+.hero{padding:65px 7%;text-align:center;color:white;background:linear-gradient(135deg,#063b68,#078bb5)}
+.hero h1{font-size:clamp(36px,7vw,58px);line-height:1.15;margin-bottom:18px}
+.hero p{max-width:650px;margin:0 auto 25px;color:#e2f6ff}
+.octopus{font-size:85px;margin-bottom:15px}
+.btn,button{border:0;border-radius:28px;padding:13px 23px;background:#087da8;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.hero .btn{background:white;color:#087da8}
+section{padding:55px 7%;text-align:center}
+h2{color:#07577e;font-size:29px;margin-bottom:12px}
+.intro{max-width:680px;margin:0 auto 30px;color:#587184}
+.cards,.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:28px}
+.card,.feature{background:white;padding:25px 18px;border-radius:17px;box-shadow:0 7px 24px #0a456018}
+.card h3,.feature h3{color:#087da8}
+.price{font-size:30px;font-weight:bold;margin:12px}
 .blue{background:#e7f6fc}
-.octopus{font-size:100px;margin:20px 0}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px}
-.feature{background:white;padding:25px;border-radius:16px}
-footer{background:#073b60;color:white;padding:35px 7%;text-align:center}
-footer a{color:#bcecff;margin:0 10px;text-decoration:none}
-.notice{font-size:13px;color:#718594;margin-top:25px}
-@media(max-width:600px){header{flex-direction:column;gap:12px}nav a{margin:0 7px}.hero{padding:60px 6%}section{padding:50px 6%}}
+.notice{font-size:13px;color:#718594;margin-top:22px}
+.auth-area{max-width:440px;margin:25px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 7px 24px #0a456018}
+.auth-area input{width:100%;padding:13px;margin:8px 0;border:1px solid #cbdce5;border-radius:9px;font-size:16px}
+.auth-area button{width:100%;margin-top:12px}
+.auth-area p{margin-top:12px;font-size:14px}
+.auth-area a{color:#087da8}
+#message{margin-top:15px;font-size:14px;overflow-wrap:anywhere}
+footer{background:#073b60;color:white;text-align:center;padding:30px}
+footer a{color:#bcecff;margin:0 9px;text-decoration:none}
+.hidden{display:none}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:55px 6%}section{padding:45px 6%}}
 </style>
 </head>
 <body>
@@ -41,6 +47,7 @@ footer a{color:#bcecff;margin:0 10px;text-decoration:none}
 <a href="#home">Home</a>
 <a href="#accounts">Donor Accounts</a>
 <a href="#about">About</a>
+<a href="#account">Login / Register</a>
 </nav>
 </header>
 
@@ -48,52 +55,196 @@ footer a{color:#bcecff;margin:0 10px;text-decoration:none}
 <div class="hero" id="home">
 <div class="octopus">🐙</div>
 <h1>Good things happen<br>when we connect.</h1>
-<p>Welcome to GOOD OCTOPUS — a community built around voluntary contributions, connection and appreciation.</p>
+<p>A community built around voluntary contributions, connection and appreciation.</p>
 <a class="btn" href="#accounts">Explore Donor Accounts</a>
 </div>
 
 <section id="accounts">
 <h2>Donor Accounts</h2>
-<p class="intro">Choose a voluntary contribution level to become part of our community.</p>
+<p class="intro">Explore our voluntary contribution levels.</p>
 <div class="cards">
-<div class="card"><h3>Basic</h3><div class="price">$10</div><p>Basic donor contribution level.</p><button>Select</button></div>
-<div class="card"><h3>Standard</h3><div class="price">$50</div><p>Standard donor contribution level.</p><button>Select</button></div>
-<div class="card"><h3>Elite</h3><div class="price">$100</div><p>Elite donor contribution level.</p><button>Select</button></div>
-<div class="card"><h3>Premium</h3><div class="price">$1,000</div><p>Premium donor contribution level.</p><button>Select</button></div>
+<div class="card"><h3>Basic</h3><div class="price">$10</div><p>Basic donor level.</p></div>
+<div class="card"><h3>Standard</h3><div class="price">$50</div><p>Standard donor level.</p></div>
+<div class="card"><h3>Elite</h3><div class="price">$100</div><p>Elite donor level.</p></div>
+<div class="card"><h3>Premium</h3><div class="price">$1,000</div><p>Premium donor level.</p></div>
 </div>
-<p class="notice">Contributions are voluntary. They are not investments and do not guarantee financial returns, rewards or appreciation.</p>
+<p class="notice">Contributions are voluntary. They are not investments and do not guarantee financial returns or rewards.</p>
 </section>
 
 <section class="blue" id="about">
 <h2>About Good Octopus</h2>
-<p class="intro">We are building a community where people can participate, connect and support one another. Our goal is to create a transparent and welcoming experience for every member.</p>
+<p class="intro">We are building a welcoming community where people can participate, connect and support one another.</p>
 </section>
 
 <section>
-<h2>More than a contribution</h2>
+<h2>Our Community</h2>
 <div class="features">
 <div class="feature"><h3>Donor Community</h3><p>A place for members to participate and connect.</p></div>
-<div class="feature"><h3>Referrals</h3><p>Eligible referrals may qualify for a reward after verification and approval.</p></div>
-<div class="feature"><h3>Appreciation</h3><p>Discretionary appreciation may be given at the organisation's discretion. It is never guaranteed.</p></div>
+<div class="feature"><h3>Referrals</h3><p>Eligible referrals may qualify for rewards after verification and approval.</p></div>
+<div class="feature"><h3>Appreciation</h3><p>Discretionary appreciation is never guaranteed.</p></div>
 </div>
 </section>
 
-<section class="blue">
-<h2>Be part of the community</h2>
-<p class="intro">Our member registration and payment systems are still being developed.</p>
+<section class="blue" id="account">
+<h2>Member Access</h2>
+<p class="intro">Create your account or sign in to continue.</p>
+
+<div class="auth-area">
+<div id="registerForm">
+<h3>Create an account</h3>
+<input id="regName" type="text" placeholder="Username" autocomplete="username">
+<input id="regEmail" type="email" placeholder="Email address" autocomplete="email">
+<input id="regPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password">
+<input id="regConfirm" type="password" placeholder="Confirm password" autocomplete="new-password">
+<button id="registerBtn">Create account</button>
+<p>Already registered? <a href="#" id="showLogin">Login</a></p>
+</div>
+
+<div id="loginForm" class="hidden">
+<h3>Welcome back</h3>
+<input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
+<input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn">Login</button>
+<p><a href="#" id="resetPassword">Forgot password?</a></p>
+<p>New here? <a href="#" id="showRegister">Create an account</a></p>
+</div>
+
+<div id="memberArea" class="hidden">
+<h3>You're signed in!</h3>
+<p id="memberEmail"></p>
+<button id="logoutBtn">Logout</button>
+</div>
+
+<p id="message" role="status"></p>
+</div>
 </section>
 </main>
 
 <footer>
 <div class="logo" style="color:white">GOOD OCTOPUS</div>
 <p>Connection. Community. Appreciation.</p>
-<p style="margin-top:15px">
+<p style="margin:12px">
 <a href="#home">Home</a>
 <a href="#accounts">Donor Accounts</a>
 <a href="#about">About</a>
+<a href="#account">Member Access</a>
 </p>
 <p class="notice" style="color:#c5dce8">© 2026 GOOD OCTOPUS. All rights reserved.</p>
 </footer>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ signOut,
+ onAuthStateChanged,
+ updateProfile
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
+ authDomain: "goodoctopus-e2913.firebaseapp.com",
+ projectId: "goodoctopus-e2913",
+ storageBucket: "goodoctopus-e2913.firebasestorage.app",
+ messagingSenderId: "425015517012",
+ appId: "1:425015517012:web:86be37889c0d6a860872c1",
+ measurementId: "G-5HWBERMSSS"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const $ = id => document.getElementById(id);
+const message = text => $("message").textContent = text;
+
+function showForm(form) {
+ $("registerForm").classList.toggle("hidden",form !== "register");
+ $("loginForm").classList.toggle("hidden",form !== "login");
+ $("memberArea").classList.add("hidden");
+ message("");
+}
+
+$("showLogin").onclick = e => {e.preventDefault();showForm("login")};
+$("showRegister").onclick = e => {e.preventDefault();showForm("register")};
+
+$("registerBtn").onclick = async () => {
+ const name = $("regName").value.trim();
+ const email = $("regEmail").value.trim();
+ const password = $("regPassword").value;
+ const confirm = $("regConfirm").value;
+
+ if(!name || !email || !password || !confirm) return message("Please complete every field.");
+ if(password.length < 6) return message("Password must contain at least 6 characters.");
+ if(password !== confirm) return message("Passwords do not match.");
+
+ $("registerBtn").disabled = true;
+ message("Creating your account...");
+
+ try {
+  const result = await createUserWithEmailAndPassword(auth,email,password);
+  await updateProfile(result.user,{displayName:name});
+  message("Account created successfully!");
+ } catch(error) {
+  message(error.message);
+ } finally {
+  $("registerBtn").disabled = false;
+ }
+};
+
+$("loginBtn").onclick = async () => {
+ const email = $("loginEmail").value.trim();
+ const password = $("loginPassword").value;
+ if(!email || !password) return message("Enter your email and password.");
+
+ $("loginBtn").disabled = true;
+ message("Signing in...");
+
+ try {
+  await signInWithEmailAndPassword(auth,email,password);
+  message("Login successful!");
+ } catch(error) {
+  message(error.message);
+ } finally {
+  $("loginBtn").disabled = false;
+ }
+};
+
+$("resetPassword").onclick = async e => {
+ e.preventDefault();
+ const email = $("loginEmail").value.trim();
+ if(!email) return message("Enter your email address first.");
+
+ try {
+  await sendPasswordResetEmail(auth,email);
+  message("Password reset email sent. Check your inbox.");
+ } catch(error) {
+  message(error.message);
+ }
+};
+
+$("logoutBtn").onclick = async () => {
+ try {
+  await signOut(auth);
+  showForm("login");
+ } catch(error) {
+  message(error.message);
+ }
+};
+
+onAuthStateChanged(auth,user => {
+ if(user) {
+  $("registerForm").classList.add("hidden");
+  $("loginForm").classList.add("hidden");
+  $("memberArea").classList.remove("hidden");
+  $("memberEmail").textContent = user.email;
+ } else {
+  $("memberArea").classList.add("hidden");
+  $("registerForm").classList.remove("hidden");
+ }
+});
+</script>
 </body>
 </html>
