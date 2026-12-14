@@ -4,123 +4,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOOD OCTOPUS | Connection. Community. Appreciation.</title>
+<title>GOOD OCTOPUS | Dashboard</title>
 
 <style>
-:root{
-  --navy:#073b5c;
-  --blue:#087eaa;
-  --ocean:#12a4c7;
-  --pale:#e8f6fa;
-  --bg:#f5f9fb;
-  --text:#19374b;
-  --muted:#718594;
-}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:white}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f7fa;
+ color:#17364a;
+}
 header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:17px 6%;background:white;border-bottom:1px solid #edf1f3;
-  position:sticky;top:0;z-index:5
+ background:#073b5c;
+ color:white;
+ padding:22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-.brand{font-size:20px;font-weight:800;color:var(--navy)}
-.brand span{color:var(--ocean)}
-nav{display:flex;align-items:center;gap:24px}
-nav a{color:var(--text);text-decoration:none;font-size:14px}
-nav a:hover{color:var(--blue)}
-button{cursor:pointer;font:inherit}
-.btn{
-  background:var(--blue);color:white;border:0;
-  padding:12px 19px;border-radius:8px;font-weight:bold
+header h2{margin:0;font-size:21px}
+button{
+ border:0;
+ padding:12px 18px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
 }
-.btn:hover{background:var(--navy)}
-.hero{
-  background:linear-gradient(120deg,#e8f7fb,#f7fbfc);
-  padding:85px 8%;display:flex;align-items:center;
-  justify-content:space-between;gap:35px;min-height:390px
+.logout{background:white;color:#073b5c}
+.container{max-width:900px;margin:auto;padding:22px}
+.welcome{margin:15px 0 25px}
+.welcome h1{margin-bottom:6px}
+.welcome p{color:#718391}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ margin-bottom:18px;
+ box-shadow:0 3px 14px #073b5c0c;
 }
-.hero-content{max-width:650px}
-.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:0 0 20px;color:var(--navy)}
-.hero p{font-size:17px;line-height:1.7;color:#607988;max-width:560px}
-.octopus{font-size:110px;background:white;border-radius:50%;width:190px;height:190px;display:grid;place-items:center;box-shadow:0 15px 40px #073b5c12;flex-shrink:0}
-section{padding:65px 8%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:30px;color:var(--navy);margin:0 0 10px}
-.section-title p{color:var(--muted);line-height:1.6}
-.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.level{
-  border:1px solid #e5eef2;border-radius:15px;padding:25px 18px;
-  text-align:center;background:white;box-shadow:0 5px 20px #073b5c08
+.card h3{margin-top:0}
+.actions{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
 }
-.level h3{color:var(--navy);margin:5px}
-.price{font-size:29px;font-weight:bold;color:var(--blue);margin:15px 0}
-.level p{font-size:13px;color:var(--muted)}
-.notice{
-  background:var(--pale);padding:18px;border-radius:10px;
-  text-align:center;color:#456779;font-size:13px;line-height:1.6;margin-top:22px
+.action{
+ background:#087eaa;
+ color:white;
+ padding:17px;
+ font-size:15px;
 }
-.about{background:var(--bg);text-align:center}
-.about p{max-width:700px;margin:15px auto;color:#647987;line-height:1.8}
-.community{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.community-card{background:white;border-radius:13px;padding:24px;box-shadow:0 5px 20px #073b5c08}
-.community-card h3{color:var(--blue)}
-.community-card p{font-size:14px;line-height:1.6;color:var(--muted)}
-footer{background:var(--navy);color:white;padding:30px 8%;text-align:center}
-footer p{color:#b9d5e1;font-size:13px}
-footer a{color:white;text-decoration:none;margin:0 9px;font-size:13px}
-
-/* AUTH */
-.auth-overlay{
-  display:none;position:fixed;inset:0;background:#061e2bcc;
-  z-index:20;align-items:center;justify-content:center;
-  padding:16px;overflow-y:auto
+.action.secondary{background:#12a4c7}
+.action.dark{background:#073b5c}
+.referral{
+ background:#e8f6fa;
+ padding:15px;
+ border-radius:10px;
+ overflow-wrap:anywhere;
 }
-.auth-overlay.show{display:flex}
-.auth-box{
-  background:white;width:100%;max-width:430px;border-radius:17px;
-  padding:30px;position:relative;margin:auto
-}
-.close{
-  position:absolute;right:17px;top:14px;border:0;
-  background:none;font-size:25px;color:var(--muted)
-}
-.auth-box h2{color:var(--navy);margin:0 0 8px}
-.auth-box>p{color:var(--muted);font-size:13px;margin-bottom:22px}
-.auth-box label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px}
-.auth-box input{
-  width:100%;padding:13px;border:1px solid #dce6eb;
-  border-radius:8px;outline:none;font-size:14px
-}
-.auth-box input:focus{border-color:var(--blue)}
-.auth-box .btn{width:100%;margin-top:20px}
-.auth-switch{text-align:center;font-size:13px;margin-top:20px;color:var(--muted)}
-.auth-switch a{color:var(--blue);font-weight:bold;text-decoration:none}
-.auth-message{font-size:13px;line-height:1.5;margin-top:14px;color:#b64a35}
-.auth-message.success{color:#168858}
-.auth-link{display:block;text-align:right;margin-top:12px;font-size:12px;color:var(--blue);text-decoration:none}
-.hidden{display:none!important}
-
-@media(max-width:800px){
-  header{padding:15px 5%}
-  nav{gap:12px}
-  nav a{font-size:12px}
-  .levels{grid-template-columns:repeat(2,1fr)}
-  .hero{padding:65px 7%}
-  .octopus{width:135px;height:135px;font-size:75px}
-}
-@media(max-width:560px){
-  header{flex-wrap:wrap;gap:12px}
-  nav{width:100%;justify-content:space-between;gap:5px}
-  nav a{font-size:11px}
-  .hero{padding:55px 7%;min-height:0}
-  .hero h1{font-size:39px}
-  .hero p{font-size:15px}
-  .octopus{display:none}
-  section{padding:50px 6%}
-  .levels{gap:10px}
-  .level{padding:20px 10px}
-  .price{font-size:24px}
-  .community{grid-template-columns:1fr}
+.copy{background:#073b5c;color:white;margin-top:12px}
+footer{text-align:center;color:#82939e;padding:25px;font-size:13px}
+@media(max-width:500px){
+ .container{padding:15px}
+ .actions{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -128,316 +74,100 @@ footer a{color:white;text-decoration:none;margin:0 9px;font-size:13px}
 <body>
 
 <header>
-  <div class="brand">🐙 GOOD <span>OCTOPUS</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#donors">Donor Accounts</a>
-    <a href="#about">About</a>
-    <a href="#" id="memberAccess">Member Access</a>
-  </nav>
+ <h2>🐙 GOOD OCTOPUS</h2>
+ <button class="logout" id="logoutBtn">Log out</button>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <h1>Good things happen when we connect.</h1>
-    <p>A community built around voluntary contributions, connection and appreciation.</p>
-    <button class="btn" onclick="document.getElementById('donors').scrollIntoView({behavior:'smooth'})">
-      Explore Donor Accounts
-    </button>
-  </div>
-  <div class="octopus">🐙</div>
-</section>
+<main class="container">
 
-<section id="donors">
-  <div class="section-title">
-    <h2>Donor Accounts</h2>
-    <p>Explore our voluntary contribution levels.</p>
-  </div>
+ <section class="welcome">
+  <h1>Welcome, Member!</h1>
+  <p id="memberEmail">Loading your account...</p>
+ </section>
 
-  <div class="levels">
-    <div class="level">
-      <h3>Basic</h3>
-      <div class="price">$10</div>
-      <p>Basic donor level.</p>
-    </div>
-    <div class="level">
-      <h3>Standard</h3>
-      <div class="price">$50</div>
-      <p>Standard donor level.</p>
-    </div>
-    <div class="level">
-      <h3>Elite</h3>
-      <div class="price">$100</div>
-      <p>Elite donor level.</p>
-    </div>
-    <div class="level">
-      <h3>Premium</h3>
-      <div class="price">$1,000</div>
-      <p>Premium donor level.</p>
-    </div>
-  </div>
+ <section class="card">
+  <h3>Member Dashboard</h3>
+  <p>Your Good Octopus account, all in one place.</p>
+ </section>
 
-  <div class="notice">
-    Contributions are voluntary. They are not investments and do not guarantee financial returns or rewards.
-  </div>
-</section>
+ <section class="card">
+  <h3>Account Overview</h3>
+  <p><strong>Account:</strong> Member</p>
+  <p><strong>Status:</strong> Registered</p>
+ </section>
 
-<section class="about" id="about">
-  <div class="section-title">
-    <h2>About Good Octopus</h2>
-    <p>We are building a welcoming community where people can participate, connect and support one another.</p>
+ <section class="card">
+  <h3>Quick Actions</h3>
+  <div class="actions">
+   <button class="action" onclick="alert('Deposit section coming next.')">Deposit</button>
+   <button class="action secondary" onclick="alert('Withdrawal section coming next.')">Withdraw</button>
+   <button class="action dark" onclick="location.href='referral.html'">My Referrals</button>
+   <button class="action secondary" onclick="location.href='index.html'">Visit Website</button>
   </div>
+ </section>
 
-  <div class="community">
-    <div class="community-card">
-      <h3>Donor Community</h3>
-      <p>A place for members to participate and connect.</p>
-    </div>
-    <div class="community-card">
-      <h3>Referrals</h3>
-      <p>Eligible referrals may qualify for rewards after verification and approval.</p>
-    </div>
-    <div class="community-card">
-      <h3>Appreciation</h3>
-      <p>Discretionary appreciation is never guaranteed.</p>
-    </div>
-  </div>
-</section>
+ <section class="card">
+  <h3>Invite Friends</h3>
+  <p>Share Good Octopus with your family and friends.</p>
+  <div class="referral" id="referralLink">Your referral link will appear here.</div>
+  <button class="copy" id="copyBtn">Copy Referral Link</button>
+ </section>
+
 </main>
 
 <footer>
-  <div class="brand" style="color:white">🐙 GOOD OCTOPUS</div>
-  <p>Connection. Community. Appreciation.</p>
-  <div>
-    <a href="#home">Home</a>
-    <a href="#donors">Donor Accounts</a>
-    <a href="#about">About</a>
-    <a href="#" id="footerAccess">Member Access</a>
-  </div>
-  <p>© 2026 GOOD OCTOPUS. All rights reserved.</p>
+GOOD OCTOPUS · Connection. Community. Appreciation.
 </footer>
-
-<!-- MEMBER ACCESS -->
-<div class="auth-overlay" id="authOverlay">
-  <div class="auth-box">
-    <button class="close" id="closeAuth" aria-label="Close">&times;</button>
-
-    <div id="loginPanel">
-      <h2>Welcome Back</h2>
-      <p>Log in to your GOOD OCTOPUS member account.</p>
-
-      <form id="loginForm">
-        <label for="loginEmail">Email Address</label>
-        <input id="loginEmail" type="email" autocomplete="email" required>
-
-        <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" required>
-
-        <a href="#" class="auth-link" id="resetPassword">Forgot password?</a>
-        <button class="btn" id="loginBtn" type="submit">Log In</button>
-      </form>
-
-      <div class="auth-message" id="loginMessage" role="status"></div>
-      <div class="auth-switch">
-        Don't have an account? <a href="#" id="showRegister">Create Account</a>
-      </div>
-    </div>
-
-    <div id="registerPanel" class="hidden">
-      <h2>Create Your Account</h2>
-      <p>Join the GOOD OCTOPUS community.</p>
-
-      <form id="registerForm">
-        <label for="regName">Full Name</label>
-        <input id="regName" type="text" autocomplete="name" required>
-
-        <label for="regEmail">Email Address</label>
-        <input id="regEmail" type="email" autocomplete="email" required>
-
-        <label for="regPassword">Password</label>
-        <input id="regPassword" type="password" minlength="6" autocomplete="new-password" required>
-
-        <label for="regConfirm">Confirm Password</label>
-        <input id="regConfirm" type="password" minlength="6" autocomplete="new-password" required>
-
-        <button class="btn" id="registerBtn" type="submit">Create Account</button>
-      </form>
-
-      <div class="auth-message" id="registerMessage" role="status"></div>
-      <div class="auth-switch">
-        Already registered? <a href="#" id="showLogin">Log In</a>
-      </div>
-    </div>
-  </div>
-</div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  updateProfile,
-  sendPasswordResetEmail,
-  onAuthStateChanged
+ getAuth,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
-  authDomain: "goodoctopus-e2913.firebaseapp.com",
-  projectId: "goodoctopus-e2913",
-  storageBucket: "goodoctopus-e2913.firebasestorage.app",
-  messagingSenderId: "425015517012",
-  appId: "1:425015517012:web:86be37889c0d6a860872c1",
-  measurementId: "G-5HWBERMSSS"
+ apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
+ authDomain: "goodoctopus-e2913.firebaseapp.com",
+ projectId: "goodoctopus-e2913",
+ storageBucket: "goodoctopus-e2913.firebasestorage.app",
+ messagingSenderId: "425015517012",
+ appId: "1:425015517012:web:86be37889c0d6a860872c1",
+ measurementId: "G-5HWBERMSSS"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const overlay = document.getElementById("authOverlay");
-const loginPanel = document.getElementById("loginPanel");
-const registerPanel = document.getElementById("registerPanel");
+onAuthStateChanged(auth, user => {
+ if (!user) {
+  window.location.href = "index.html";
+  return;
+ }
 
-function openLogin(){
-  overlay.classList.add("show");
-  loginPanel.classList.remove("hidden");
-  registerPanel.classList.add("hidden");
-}
+ document.getElementById("memberEmail").textContent =
+  user.email || "Member account";
 
-function openRegister(){
-  overlay.classList.add("show");
-  registerPanel.classList.remove("hidden");
-  loginPanel.classList.add("hidden");
-}
+ const referral = window.location.origin +
+  "/index.html?ref=" + user.uid;
 
-document.getElementById("memberAccess").addEventListener("click", event => {
-  event.preventDefault();
-  openLogin();
-});
+ document.getElementById("referralLink").textContent = referral;
 
-document.getElementById("footerAccess").addEventListener("click", event => {
-  event.preventDefault();
-  openLogin();
-});
-
-document.getElementById("closeAuth").addEventListener("click", () => {
-  overlay.classList.remove("show");
-});
-
-overlay.addEventListener("click", event => {
-  if(event.target === overlay) overlay.classList.remove("show");
-});
-
-document.getElementById("showRegister").addEventListener("click", event => {
-  event.preventDefault();
-  openRegister();
-});
-
-document.getElementById("showLogin").addEventListener("click", event => {
-  event.preventDefault();
-  openLogin();
-});
-
-function showMessage(id, message, success=false){
-  const element = document.getElementById(id);
-  element.textContent = message;
-  element.classList.toggle("success", success);
-}
-
-function friendlyError(error){
-  const messages = {
-    "auth/email-already-in-use":"This email already has an account. Please log in.",
-    "auth/invalid-email":"Please enter a valid email address.",
-    "auth/weak-password":"Your password must be at least 6 characters.",
-    "auth/invalid-credential":"Email or password is incorrect.",
-    "auth/user-not-found":"No account was found with this email.",
-    "auth/wrong-password":"Email or password is incorrect.",
-    "auth/too-many-requests":"Too many attempts. Please try again later.",
-    "auth/network-request-failed":"Network problem. Check your internet connection."
-  };
-  return messages[error.code] || "Something went wrong. Please try again.";
-}
-
-/* REGISTER */
-document.getElementById("registerForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
-  const confirm = document.getElementById("regConfirm").value;
-  const button = document.getElementById("registerBtn");
-
-  if(password !== confirm){
-    showMessage("registerMessage","Your passwords do not match.");
-    return;
+ document.getElementById("copyBtn").onclick = async () => {
+  try {
+   await navigator.clipboard.writeText(referral);
+   alert("Referral link copied!");
+  } catch {
+   alert("Unable to copy. Please copy the link manually.");
   }
-
-  button.disabled = true;
-  button.textContent = "Creating account...";
-  showMessage("registerMessage","");
-
-  try{
-    const result = await createUserWithEmailAndPassword(auth,email,password);
-    await updateProfile(result.user,{displayName:name});
-    window.location.replace("dashboard.html");
-  }catch(error){
-    showMessage("registerMessage",friendlyError(error));
-    button.disabled = false;
-    button.textContent = "Create Account";
-  }
+ };
 });
 
-/* LOGIN */
-document.getElementById("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const button = document.getElementById("loginBtn");
-
-  button.disabled = true;
-  button.textContent = "Logging in...";
-  showMessage("loginMessage","");
-
-  try{
-    await signInWithEmailAndPassword(auth,email,password);
-    window.location.replace("dashboard.html");
-  }catch(error){
-    showMessage("loginMessage",friendlyError(error));
-    button.disabled = false;
-    button.textContent = "Log In";
-  }
-});
-
-/* PASSWORD RESET */
-document.getElementById("resetPassword").addEventListener("click", async event => {
-  event.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-
-  if(!email){
-    showMessage("loginMessage","Enter your email address first.");
-    return;
-  }
-
-  try{
-    await sendPasswordResetEmail(auth,email);
-    showMessage("loginMessage","If an account exists for this email, password reset instructions have been sent.",true);
-  }catch(error){
-    showMessage("loginMessage",friendlyError(error));
-  }
-});
-
-/* EXISTING SIGNED-IN MEMBERS */
-onAuthStateChanged(auth,user => {
-  if(user){
-    window.location.replace("dashboard.html");
-  }
-});
+document.getElementById("logoutBtn").onclick = async () => {
+ await signOut(auth);
+ window.location.href = "index.html";
+};
 </script>
 
 </body>
