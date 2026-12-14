@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOOD OCTOPUS | Deposit</title>
+<style>
+body{margin:0;background:#f5f7fa;font-family:Arial,sans-serif;color:#172033;padding:22px}
+.container{max-width:450px;margin:35px auto;background:white;padding:25px;border-radius:16px}
+h2{margin-top:0}
+p{color:#687386;font-size:14px;line-height:1.6}
+label{display:block;margin-top:20px;font-weight:bold;font-size:14px}
+select,input{width:100%;padding:14px;margin-top:9px;border:1px solid #ddd;border-radius:9px;box-sizing:border-box;font-size:15px}
+.address{background:#f1f4f8;padding:14px;border-radius:9px;overflow-wrap:anywhere;font-size:13px;margin-top:10px}
+button{width:100%;padding:15px;border:0;border-radius:9px;background:#172033;color:white;font-size:15px;font-weight:bold;margin-top:15px}
+.copy{background:#e8edf5;color:#172033}
+.notice{background:#fff5dc;padding:14px;border-radius:9px;margin-top:20px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Make a Deposit 🐙</h2>
+<p>Select the donor account you wish to activate.</p>
+
+<label>Choose donor account</label>
+<select id="account">
+<option value="Basic|10">Basic - $10</option>
+</select>
+
+<label>Payment amount (USD)</label>
+<input id="amount" readonly value="$10">
+
+<label>Bitcoin payment address</label>
+<div class="address" id="wallet">
+bc1p6s9gjphkcwq59gz055ds29722qxdu6s4nnf4tfpn754lpddzh9zq4hy43z
+</div>
+<button class="copy" onclick="copyAddress()">Copy Bitcoin Address</button>
+
+<div class="notice">
+<strong>Important</strong>
+<p>Send Bitcoin using the Bitcoin network only. Your account will remain pending until an administrator verifies your payment.</p>
+</div>
+
+<label>Bitcoin Transaction ID (TXID)</label>
+<input id="txid" placeholder="Enter your transaction ID">
+
+<button onclick="submitDeposit()">Submit Payment</button>
+
+<p id="message"></p>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getAuth, onAuthStateChanged } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import { getFirestore, collection, addDoc, serverTimestamp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// USE YOUR EXISTING FIREBASE CONFIG
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "goodoctopus-e2913.firebaseapp.com",
+  projectId: "goodoctopus-e2913",
+  storageBucket: "goodoctopus-e2913.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+
+onAuthStateChanged(auth, user => {
+  currentUser = user;
+  if (!user) {
+    document.getElementById("message").textContent =
+      "Please log in to make a deposit.";
+  }
+});
+
+document.getElementById("account").addEventListener("change", e => {
+  const price = e.target.value.split("|")[1];
+  document.getElementById("amount").value = "$" + price;
+});
+
+window.copyAddress = async function() {
+  await navigator.clipboard.writeText(
+    document.getElementById("wallet").textContent.trim()
+  );
+  alert("Bitcoin address copied!");
+};
+
+window.submitDeposit = async function() {
+  const button = document.querySelector(
+    'button[onclick="submitDeposit()"]'
+  );
+  const message = document.getElementById("message");
+  const txid = document.getElementById("txid").value.trim();
+  const [accountName, price] =
+    document.getElementById("account").value.split("|");
+
+  if (!currentUser) {
+    message.textContent = "Please log in first.";
+    return;
+  }
+
+  if (!txid) {
+    message.textContent = "Please enter your transaction ID.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    await addDoc(collection(db, "depositRequests"), {
+      userId: currentUser.uid,
+      email: currentUser.email,
+      accountName: accountName,
+      amount: Number(price),
+      currency: "USD",
+      paymentMethod: "Bitcoin",
+      transactionId: txid,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent =
+      "Deposit submitted! Your payment is awaiting admin approval.";
+
+    document.getElementById("txid").value = "";
+
+  } catch (error) {
+    message.textContent = "Error submitting deposit: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Payment";
+  }
+};
+</script>
+</body>
+</html>
