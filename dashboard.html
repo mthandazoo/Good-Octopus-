@@ -3,172 +3,239 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOOD OCTOPUS | Dashboard</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOOD OCTOPUS | Member Dashboard</title>
 <style>
+:root{
+ --navy:#073b5c;
+ --blue:#087eaa;
+ --ocean:#12a4c7;
+ --pale:#e8f6fa;
+ --white:#fff;
+ --muted:#718b9b;
+}
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#f3f7fa;
  color:#17364a;
+ background:linear-gradient(160deg,#e8f6fa,#f7fbfd);
+ min-height:100vh;
 }
 header{
- background:#073b5c;
- color:white;
- padding:22px;
- display:flex;
- justify-content:space-between;
- align-items:center;
+ background:linear-gradient(120deg,#073b5c,#087eaa);
+ color:white;padding:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;position:relative;overflow:hidden;
 }
-header h2{margin:0;font-size:21px}
-button{
- border:0;
- padding:12px 18px;
- border-radius:9px;
- cursor:pointer;
- font-weight:bold;
+header h2{margin:0;z-index:2}
+header small{z-index:2}
+.ocean{
+ position:relative;overflow:hidden;
+ background:linear-gradient(140deg,#073b5c,#087eaa,#12a4c7);
+ color:white;padding:35px 22px 55px;
 }
-.logout{background:white;color:#073b5c}
-.container{max-width:900px;margin:auto;padding:22px}
-.welcome{margin:15px 0 25px}
-.welcome h1{margin-bottom:6px}
-.welcome p{color:#718391}
+.ocean h1{margin:0 0 8px;font-size:27px}
+.ocean p{margin:0;opacity:.85}
+.wave{
+ position:absolute;left:0;bottom:-5px;width:200%;
+ height:65px;
+ background:rgba(255,255,255,.17);
+ border-radius:45% 55% 0 0;
+ animation:wave 9s linear infinite;
+}
+.wave.two{
+ bottom:-18px;opacity:.5;
+ animation-duration:14s;
+ animation-direction:reverse;
+}
+@keyframes wave{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+.container{max-width:1050px;margin:auto;padding:20px}
+.section-title{font-size:19px;margin:25px 0 14px}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+}
 .card{
- background:white;
- padding:22px;
- border-radius:14px;
- margin-bottom:18px;
- box-shadow:0 3px 14px #073b5c0c;
+ background:white;border-radius:15px;padding:19px;
+ box-shadow:0 4px 18px rgba(7,59,92,.07);
+ border:1px solid #e7f0f4;
 }
-.card h3{margin-top:0}
-.actions{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-value{font-size:24px;font-weight:bold;color:var(--navy);margin-top:10px}
+.stat-icon{font-size:22px;margin-bottom:10px}
+.account{
+ background:linear-gradient(120deg,#073b5c,#087eaa);
+ color:white;border:0;
 }
+.account .stat-label,.account .stat-value{color:white}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .action{
- background:#087eaa;
- color:white;
- padding:17px;
- font-size:15px;
+ background:white;border:1px solid #e1edf2;
+ padding:17px;border-radius:13px;
+ text-align:left;color:var(--navy);
+ font-size:15px;font-weight:bold;
+ cursor:pointer;
 }
-.action.secondary{background:#12a4c7}
-.action.dark{background:#073b5c}
+.action span{display:block;font-size:23px;margin-bottom:10px}
+.action:active{transform:scale(.98)}
+.history{line-height:1.8;color:var(--muted);font-size:14px}
 .referral{
- background:#e8f6fa;
- padding:15px;
- border-radius:10px;
- overflow-wrap:anywhere;
+ background:var(--pale);padding:14px;
+ border-radius:10px;overflow-wrap:anywhere;
+ font-size:13px;color:var(--navy)
 }
-.copy{background:#073b5c;color:white;margin-top:12px}
-footer{text-align:center;color:#82939e;padding:25px;font-size:13px}
-@media(max-width:500px){
- .container{padding:15px}
- .actions{grid-template-columns:1fr}
+.copy{
+ background:var(--blue);color:white;border:0;
+ padding:12px 18px;border-radius:9px;
+ margin-top:12px;font-weight:bold;
+}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+button{font-family:inherit}
+@media(min-width:650px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .actions{grid-template-columns:repeat(4,1fr)}
+ .ocean{padding:45px 35px 65px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
  <h2>🐙 GOOD OCTOPUS</h2>
- <button class="logout" id="logoutBtn">Log out</button>
+ <small>MEMBER PORTAL</small>
 </header>
+
+<section class="ocean">
+ <h1>Welcome to Good Octopus</h1>
+ <p>Your community. Your connections. Your appreciation.</p>
+ <div class="wave"></div>
+ <div class="wave two"></div>
+</section>
 
 <main class="container">
 
- <section class="welcome">
-  <h1>Welcome, Member!</h1>
-  <p id="memberEmail">Loading your account...</p>
- </section>
-
- <section class="card">
-  <h3>Member Dashboard</h3>
-  <p>Your Good Octopus account, all in one place.</p>
- </section>
-
- <section class="card">
-  <h3>Account Overview</h3>
-  <p><strong>Account:</strong> Member</p>
-  <p><strong>Status:</strong> Registered</p>
- </section>
-
- <section class="card">
-  <h3>Quick Actions</h3>
-  <div class="actions">
-   <button class="action" onclick="alert('Deposit section coming next.')">Deposit</button>
-   <button class="action secondary" onclick="alert('Withdrawal section coming next.')">Withdraw</button>
-   <button class="action dark" onclick="location.href='referral.html'">My Referrals</button>
-   <button class="action secondary" onclick="location.href='index.html'">Visit Website</button>
+ <h3 class="section-title">Your Overview</h3>
+ <section class="stats">
+  <div class="card">
+   <div class="stat-icon">🎁</div>
+   <div class="stat-label">Available Gifts</div>
+   <div class="stat-value" id="gifts">0</div>
+  </div>
+  <div class="card">
+   <div class="stat-icon">🤝</div>
+   <div class="stat-label">Verified Contributions</div>
+   <div class="stat-value" id="contributions">0</div>
+  </div>
+  <div class="card">
+   <div class="stat-icon">👥</div>
+   <div class="stat-label">People Referred</div>
+   <div class="stat-value" id="referred">0</div>
+  </div>
+  <div class="card">
+   <div class="stat-icon">💙</div>
+   <div class="stat-label">Appreciation Received</div>
+   <div class="stat-value" id="appreciation">0</div>
   </div>
  </section>
 
+ <h3 class="section-title">My Donor Account</h3>
+ <section class="card account">
+  <div class="stat-label">CURRENT ACCOUNT LEVEL</div>
+  <div class="stat-value" id="accountLevel">Basic</div>
+  <p>Welcome to your Good Octopus membership.</p>
+ </section>
+
+ <h3 class="section-title">Member Services</h3>
+ <section class="actions">
+  <button class="action" onclick="alert('Deposit feature coming next.')">
+   <span>⬇️</span>Deposit
+  </button>
+  <button class="action" onclick="alert('Withdrawal feature coming next.')">
+   <span>⬆️</span>Withdrawal
+  </button>
+  <button class="action" onclick="location.href='referral.html'">
+   <span>🔗</span>My Referrals
+  </button>
+  <button class="action" onclick="showHistory('Payment History')">
+   <span>📋</span>Payment History
+  </button>
+  <button class="action" onclick="showHistory('Appreciation History')">
+   <span>🎁</span>Appreciation History
+  </button>
+  <button class="action" onclick="showHistory('Referral Rewards')">
+   <span>⭐</span>Referral Rewards
+  </button>
+  <button class="action" onclick="showHistory('Profile and Settings')">
+   <span>⚙️</span>Profile & Settings
+  </button>
+  <button class="action" onclick="location.href='index.html'">
+   <span>🌊</span>Visit Website
+  </button>
+ </section>
+
+ <h3 class="section-title">My Referral Link</h3>
  <section class="card">
-  <h3>Invite Friends</h3>
-  <p>Share Good Octopus with your family and friends.</p>
-  <div class="referral" id="referralLink">Your referral link will appear here.</div>
+  <p>Invite family and friends to join the community.</p>
+  <div class="referral" id="referralLink">Loading referral link...</div>
   <button class="copy" id="copyBtn">Copy Referral Link</button>
+ </section>
+
+ <section class="card" id="historySection" style="display:none;margin-top:18px">
+  <h3 id="historyTitle"></h3>
+  <p class="history">Your records will appear here when available.</p>
  </section>
 
 </main>
 
-<footer>
-GOOD OCTOPUS · Connection. Community. Appreciation.
-</footer>
+<footer>GOOD OCTOPUS · Connection. Community. Appreciation.</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {
- getAuth,
- onAuthStateChanged,
- signOut
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut}
+ from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
- authDomain: "goodoctopus-e2913.firebaseapp.com",
- projectId: "goodoctopus-e2913",
- storageBucket: "goodoctopus-e2913.firebasestorage.app",
- messagingSenderId: "425015517012",
- appId: "1:425015517012:web:86be37889c0d6a860872c1",
- measurementId: "G-5HWBERMSSS"
+const firebaseConfig={
+ apiKey:"AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
+ authDomain:"goodoctopus-e2913.firebaseapp.com",
+ projectId:"goodoctopus-e2913",
+ storageBucket:"goodoctopus-e2913.firebasestorage.app",
+ messagingSenderId:"425015517012",
+ appId:"1:425015517012:web:86be37889c0d6a860872c1",
+ measurementId:"G-5HWBERMSSS"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
 
-onAuthStateChanged(auth, user => {
- if (!user) {
-  window.location.href = "index.html";
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.href="index.html";
   return;
  }
-
- document.getElementById("memberEmail").textContent =
-  user.email || "Member account";
-
- const referral = window.location.origin +
-  "/index.html?ref=" + user.uid;
-
- document.getElementById("referralLink").textContent = referral;
-
- document.getElementById("copyBtn").onclick = async () => {
-  try {
-   await navigator.clipboard.writeText(referral);
-   alert("Referral link copied!");
-  } catch {
-   alert("Unable to copy. Please copy the link manually.");
-  }
- };
+ const link=location.origin+"/index.html?ref="+user.uid;
+ document.getElementById("referralLink").textContent=link;
 });
 
-document.getElementById("logoutBtn").onclick = async () => {
- await signOut(auth);
- window.location.href = "index.html";
+document.getElementById("copyBtn").onclick=async()=>{
+ const link=document.getElementById("referralLink").textContent;
+ try{
+  await navigator.clipboard.writeText(link);
+  alert("Referral link copied!");
+ }catch{
+  alert("Please copy the referral link manually.");
+ }
 };
-</script>
 
+window.showHistory=(name)=>{
+ document.getElementById("historyTitle").textContent=name;
+ document.getElementById("historySection").style.display="block";
+ document.getElementById("historySection").scrollIntoView({behavior:"smooth"});
+};
+
+</script>
 </body>
 </html>
