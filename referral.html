@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referrals | GOOD OCTOPUS</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#263445}
+header{background:white;padding:20px 10px;border-bottom:1px solid #eee}
+.logo{text-align:center;color:#173b52;font-size:22px;letter-spacing:2px;margin-bottom:20px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.nav-item{position:relative;text-align:center;padding:24px 9px 10px;color:#526273;text-decoration:none;font-size:13px;min-width:60px}
+.nav-item.active{color:#173b52;font-weight:bold}
+.octopus{position:absolute;top:-5px;left:50%;transform:translateX(-50%);font-size:23px;animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+
+.hero{background:#173b52;color:white;text-align:center;padding:55px 20px}
+.hero h1{font-size:30px;margin:0 0 15px}
+.hero p{max-width:600px;margin:auto;color:#e4edf2;line-height:1.7}
+
+.container{max-width:650px;margin:35px auto;padding:0 20px}
+.card{background:white;padding:25px;border-radius:13px;box-shadow:0 3px 15px #0000000b;margin-bottom:20px}
+h2{color:#173b52}
+p{line-height:1.7;color:#647383}
+.link-box{background:#f1f5f8;padding:15px;border-radius:8px;word-break:break-all;color:#173b52;font-size:14px;margin:20px 0}
+button{border:none;border-radius:7px;padding:14px 20px;font-size:15px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
+.copy{background:#173b52;color:white}
+.share{background:#e8edf2;color:#173b52}
+.status{text-align:center;font-size:14px;margin-top:15px}
+footer{text-align:center;padding:25px;background:#173b52;color:white;font-size:13px;margin-top:40px}
+footer p{color:#e4edf2}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🐙 GOOD OCTOPUS</div>
+<nav>
+<a class="nav-item" href="index.html">Home</a>
+<a class="nav-item" href="about.html">About</a>
+<a class="nav-item active" href="referral.html">
+<span class="octopus">🐙</span>Referral
+</a>
+<a class="nav-item" href="dashboard.html">Dashboard</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Grow With GOOD OCTOPUS</h1>
+<p>Good things happen when we connect. Invite your family and friends to discover our community and become part of something bigger.</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>Your Referral Link</h2>
+<p>Share your personal invitation link with family and friends. Every member has a unique link.</p>
+
+<div class="link-box" id="referralLink">
+Loading your referral link...
+</div>
+
+<button class="copy" id="copyBtn" onclick="copyLink()">Copy Referral Link</button>
+
+<button class="share" id="shareBtn" onclick="shareLink()">Share With Friends</button>
+
+<div class="status" id="status"></div>
+</div>
+
+<div class="card">
+<h2>How It Works</h2>
+<p>1. Copy your unique referral link.</p>
+<p>2. Send it to your family and friends.</p>
+<p>3. They open your link and visit GOOD OCTOPUS.</p>
+<p>4. When they register, your referral can be associated with their account once referral tracking is activated.</p>
+</div>
+
+<div class="card">
+<h2>A Growing Community</h2>
+<p>Every connection helps our community grow. Thank you for helping more people discover GOOD OCTOPUS.</p>
+</div>
+
+</div>
+
+<footer>
+GOOD OCTOPUS © 2026<br>
+Built around generosity, connection and appreciation.
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+getAuth,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
+authDomain: "goodoctopus-e2913.firebaseapp.com",
+projectId: "goodoctopus-e2913",
+storageBucket: "goodoctopus-e2913.firebasestorage.app",
+messagingSenderId: "425015517012",
+appId: "1:425015517012:web:86be37889c0d6a860872c1",
+measurementId: "G-5HWBERMSSS"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let referralURL = "";
+
+onAuthStateChanged(auth, (user) => {
+if (user) {
+const baseURL = new URL("index.html", window.location.href);
+baseURL.searchParams.set("ref", user.uid);
+
+referralURL = baseURL.href;
+
+document.getElementById("referralLink").textContent = referralURL;
+} else {
+document.getElementById("referralLink").textContent =
+"Please log in to access your personal referral link.";
+
+document.getElementById("copyBtn").disabled = true;
+document.getElementById("shareBtn").disabled = true;
+
+document.getElementById("status").textContent =
+"Please log in to continue.";
+
+setTimeout(() => {
+window.location.href = "index.html";
+}, 2500);
+}
+});
+
+window.copyLink = async function() {
+if (!referralURL) return;
+
+try {
+await navigator.clipboard.writeText(referralURL);
+document.getElementById("status").textContent =
+"Your referral link has been copied!";
+} catch (error) {
+document.getElementById("status").textContent =
+"Please copy the link manually.";
+}
+};
+
+window.shareLink = async function() {
+if (!referralURL) return;
+
+if (navigator.share) {
+try {
+await navigator.share({
+title: "GOOD OCTOPUS",
+text: "Join me at GOOD OCTOPUS!",
+url: referralURL
+});
+} catch (error) {}
+} else {
+window.copyLink();
+}
+};
+</script>
+
+</body>
+</html>
