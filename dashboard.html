@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Member Dashboard | GOOD OCTOPUS</title>
+<title>GOOD OCTOPUS | Connection. Community. Appreciation.</title>
 
 <style>
 :root{
@@ -12,498 +12,276 @@
   --blue:#087eaa;
   --ocean:#12a4c7;
   --pale:#e8f6fa;
-  --green:#15966b;
-  --orange:#e89a42;
-  --purple:#8064bd;
-  --bg:#f3f7f9;
-  --white:#fff;
+  --bg:#f5f9fb;
   --text:#19374b;
-  --muted:#80909b;
+  --muted:#718594;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:white}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:17px 6%;background:white;border-bottom:1px solid #edf1f3;
+  position:sticky;top:0;z-index:5
 }
-button,a{font:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
+.brand{font-size:20px;font-weight:800;color:var(--navy)}
+.brand span{color:var(--ocean)}
+nav{display:flex;align-items:center;gap:24px}
+nav a{color:var(--text);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--blue)}
+button{cursor:pointer;font:inherit}
+.btn{
+  background:var(--blue);color:white;border:0;
+  padding:12px 19px;border-radius:8px;font-weight:bold
+}
+.btn:hover{background:var(--navy)}
+.hero{
+  background:linear-gradient(120deg,#e8f7fb,#f7fbfc);
+  padding:85px 8%;display:flex;align-items:center;
+  justify-content:space-between;gap:35px;min-height:390px
+}
+.hero-content{max-width:650px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:0 0 20px;color:var(--navy)}
+.hero p{font-size:17px;line-height:1.7;color:#607988;max-width:560px}
+.octopus{font-size:110px;background:white;border-radius:50%;width:190px;height:190px;display:grid;place-items:center;box-shadow:0 15px 40px #073b5c12;flex-shrink:0}
+section{padding:65px 8%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:30px;color:var(--navy);margin:0 0 10px}
+.section-title p{color:var(--muted);line-height:1.6}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.level{
+  border:1px solid #e5eef2;border-radius:15px;padding:25px 18px;
+  text-align:center;background:white;box-shadow:0 5px 20px #073b5c08
+}
+.level h3{color:var(--navy);margin:5px}
+.price{font-size:29px;font-weight:bold;color:var(--blue);margin:15px 0}
+.level p{font-size:13px;color:var(--muted)}
+.notice{
+  background:var(--pale);padding:18px;border-radius:10px;
+  text-align:center;color:#456779;font-size:13px;line-height:1.6;margin-top:22px
+}
+.about{background:var(--bg);text-align:center}
+.about p{max-width:700px;margin:15px auto;color:#647987;line-height:1.8}
+.community{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.community-card{background:white;border-radius:13px;padding:24px;box-shadow:0 5px 20px #073b5c08}
+.community-card h3{color:var(--blue)}
+.community-card p{font-size:14px;line-height:1.6;color:var(--muted)}
+footer{background:var(--navy);color:white;padding:30px 8%;text-align:center}
+footer p{color:#b9d5e1;font-size:13px}
+footer a{color:white;text-decoration:none;margin:0 9px;font-size:13px}
 
-/* SIDEBAR */
-.sidebar{
-  width:250px;
-  background:var(--navy);
-  color:white;
-  padding:24px 16px;
-  display:flex;
-  flex-direction:column;
-  flex-shrink:0;
+/* AUTH */
+.auth-overlay{
+  display:none;position:fixed;inset:0;background:#061e2bcc;
+  z-index:20;align-items:center;justify-content:center;
+  padding:16px;overflow-y:auto
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:0 8px 30px;
+.auth-overlay.show{display:flex}
+.auth-box{
+  background:white;width:100%;max-width:430px;border-radius:17px;
+  padding:30px;position:relative;margin:auto
 }
-.logo{
-  width:45px;height:45px;
-  border-radius:14px;
-  background:var(--blue);
-  display:grid;place-items:center;
-  font-size:26px;
+.close{
+  position:absolute;right:17px;top:14px;border:0;
+  background:none;font-size:25px;color:var(--muted)
 }
-.brand strong{font-size:17px;letter-spacing:.5px}
-.brand small{display:block;color:#a9d9e8;margin-top:5px}
-.menu-label{
-  color:#83b8ca;
-  font-size:11px;
-  font-weight:bold;
-  padding:0 12px;
-  margin:8px 0 12px;
-  letter-spacing:1px;
+.auth-box h2{color:var(--navy);margin:0 0 8px}
+.auth-box>p{color:var(--muted);font-size:13px;margin-bottom:22px}
+.auth-box label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px}
+.auth-box input{
+  width:100%;padding:13px;border:1px solid #dce6eb;
+  border-radius:8px;outline:none;font-size:14px
 }
-.nav a{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:13px 14px;
-  color:#d7eaf0;
-  text-decoration:none;
-  border-radius:9px;
-  margin-bottom:5px;
-  font-size:14px;
-}
-.nav a:hover,.nav a.active{
-  background:var(--blue);
-  color:white;
-}
-.nav-icon{width:20px;text-align:center;font-size:17px}
-.support{
-  margin-top:auto;
-  background:#0c4b6b;
-  padding:17px;
-  border-radius:13px;
-}
-.support strong{display:block;margin-bottom:7px}
-.support p{font-size:12px;color:#c4dce5;line-height:1.5}
-.support button{
-  border:0;background:#20b8ce;color:#073b5c;
-  border-radius:7px;padding:10px;width:100%;font-weight:bold;
-}
+.auth-box input:focus{border-color:var(--blue)}
+.auth-box .btn{width:100%;margin-top:20px}
+.auth-switch{text-align:center;font-size:13px;margin-top:20px;color:var(--muted)}
+.auth-switch a{color:var(--blue);font-weight:bold;text-decoration:none}
+.auth-message{font-size:13px;line-height:1.5;margin-top:14px;color:#b64a35}
+.auth-message.success{color:#168858}
+.auth-link{display:block;text-align:right;margin-top:12px;font-size:12px;color:var(--blue);text-decoration:none}
+.hidden{display:none!important}
 
-/* MAIN */
-.main{flex:1;min-width:0}
-.topbar{
-  height:75px;background:white;
-  display:flex;align-items:center;
-  justify-content:space-between;
-  padding:0 30px;
-  border-bottom:1px solid #e9eef1;
+@media(max-width:800px){
+  header{padding:15px 5%}
+  nav{gap:12px}
+  nav a{font-size:12px}
+  .levels{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:65px 7%}
+  .octopus{width:135px;height:135px;font-size:75px}
 }
-.top-left{display:flex;align-items:center;gap:18px}
-.menu-toggle{
-  border:0;background:none;font-size:24px;color:var(--navy);
-}
-.search{
-  background:#f1f5f7;border-radius:30px;
-  padding:11px 18px;width:250px;
-  border:0;outline:none;
-}
-.top-right{display:flex;align-items:center;gap:20px}
-.top-icon{font-size:20px;position:relative}
-.dot{
-  width:7px;height:7px;border-radius:50%;
-  background:#19b77c;position:absolute;top:0;right:-3px;
-}
-.user-mini{display:flex;align-items:center;gap:10px}
-.avatar{
-  width:39px;height:39px;border-radius:50%;
-  background:#d8f0f5;color:var(--navy);
-  display:grid;place-items:center;font-weight:bold;
-}
-.user-mini strong{font-size:13px}
-.user-mini small{display:block;color:var(--muted);margin-top:4px}
-
-.content{padding:30px;max-width:1500px;margin:auto}
-.title-row{
-  display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
-  margin-bottom:25px;
-}
-.title-row h1{font-size:27px;margin:0 0 8px}
-.subtitle{font-size:14px;color:var(--muted);margin:0}
-.primary-btn{
-  border:0;background:var(--blue);color:white;
-  padding:12px 18px;border-radius:9px;font-weight:bold;
-}
-.primary-btn:hover{background:var(--navy)}
-
-/* CARDS */
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;margin-bottom:22px;
-}
-.card{
-  background:white;border-radius:16px;
-  padding:21px;box-shadow:0 4px 18px #163b4b0a;
-  min-width:0;
-}
-.stat-card{display:flex;align-items:center;gap:15px}
-.stat-icon{
-  width:46px;height:46px;border-radius:13px;
-  display:grid;place-items:center;font-size:21px;flex-shrink:0;
-}
-.teal{background:#e2f6f5;color:#138d91}
-.green{background:#e4f6ed;color:#15966b}
-.purple{background:#f0eafd;color:#8064bd}
-.orange{background:#fff0df;color:#d98227}
-.stat-card small{color:var(--muted);font-size:12px}
-.stat-card h2{font-size:21px;margin:7px 0}
-.stat-card p{font-size:11px;color:var(--muted);margin:0}
-.middle{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;margin-bottom:20px;
-}
-.bottom{
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  gap:18px;margin-bottom:20px;
-}
-.card-heading{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:20px;
-}
-.card-heading h3{font-size:16px;margin:0}
-.small-link{font-size:12px;color:var(--blue);text-decoration:none}
-.profile-row{display:flex;align-items:center;gap:13px}
-.profile-avatar{
-  width:55px;height:55px;border-radius:50%;
-  background:var(--pale);color:var(--navy);
-  display:grid;place-items:center;font-size:22px;font-weight:bold;
-}
-.profile-row strong{font-size:14px}
-.profile-row p{font-size:12px;color:var(--muted);margin:6px 0}
-.pill{
-  display:inline-block;padding:6px 10px;
-  border-radius:20px;font-size:11px;font-weight:bold;
-  background:#e3f6ec;color:#168858;
-}
-.details{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:18px;margin-top:23px;padding-top:18px;
-  border-top:1px solid #edf0f2;
-}
-.details small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-.details strong{font-size:13px}
-.amount{font-size:30px;font-weight:bold;margin:12px 0 5px}
-.muted{font-size:12px;color:var(--muted)}
-.progress{
-  height:8px;background:#e8eef1;border-radius:20px;
-  overflow:hidden;margin:17px 0 8px;
-}
-.progress span{display:block;height:100%;background:var(--ocean);width:0}
-.full-btn{
-  width:100%;border:0;background:var(--blue);
-  color:white;border-radius:8px;padding:12px;margin-top:12px;
-}
-.referral-box{
-  background:#f2f7f9;padding:12px;border-radius:9px;
-  display:flex;align-items:center;gap:8px;
-  margin:12px 0;
-}
-.referral-box span{font-size:11px;word-break:break-all;flex:1;color:var(--muted)}
-.copy-btn{
-  border:0;background:var(--blue);color:white;
-  border-radius:6px;padding:8px 10px;font-size:11px;
-}
-.code-text{font-size:21px;font-weight:bold;letter-spacing:1px;margin:9px 0}
-.reward-row,.activity-row{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:12px 0;
-  border-bottom:1px solid #edf0f2;font-size:12px;
-}
-.reward-name{display:flex;align-items:center;gap:9px}
-.reward-dot{width:8px;height:8px;border-radius:50%}
-.activity-row{gap:8px}
-.activity-name{flex:1}
-.activity-name small{display:block;color:var(--muted);margin-top:5px}
-.activity-amount{font-weight:bold}
-.activity-status{font-size:10px;padding:5px 7px;border-radius:15px;background:#e3f6ec;color:#168858}
-.empty{
-  color:var(--muted);font-size:12px;
-  padding:15px 0;line-height:1.6;
-}
-.appreciation{margin-bottom:20px}
-.appreciation-content{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-}
-.appreciation-content small{display:block;color:var(--muted);margin-bottom:7px;font-size:11px}
-.appreciation-content strong{font-size:13px}
-.settings-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:18px;
-}
-.settings-grid a{
-  display:block;text-decoration:none;color:var(--blue);
-  font-size:13px;padding:10px 0;
-}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-
-/* MOBILE */
-@media(max-width:1050px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .bottom{grid-template-columns:1fr 1fr}
-}
-@media(max-width:700px){
-  .sidebar{
-    position:fixed;z-index:10;top:0;bottom:0;left:-260px;
-    transition:left .25s;width:250px;
-  }
-  .sidebar.open{left:0}
-  .topbar{height:65px;padding:0 15px}
-  .search{width:130px}
-  .top-right{gap:12px}
-  .user-mini div:last-child{display:none}
-  .content{padding:20px 14px}
-  .title-row{align-items:flex-start;flex-direction:column}
-  .title-row h1{font-size:23px}
-  .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .stat-card{padding:14px;gap:9px}
-  .stat-icon{width:36px;height:36px;font-size:17px}
-  .stat-card h2{font-size:17px}
-  .middle,.bottom,.settings-grid{grid-template-columns:1fr}
-  .appreciation-content{grid-template-columns:1fr;gap:15px}
-}
-@media(max-width:370px){
-  .stats{grid-template-columns:1fr}
-  .search{width:105px}
+@media(max-width:560px){
+  header{flex-wrap:wrap;gap:12px}
+  nav{width:100%;justify-content:space-between;gap:5px}
+  nav a{font-size:11px}
+  .hero{padding:55px 7%;min-height:0}
+  .hero h1{font-size:39px}
+  .hero p{font-size:15px}
+  .octopus{display:none}
+  section{padding:50px 6%}
+  .levels{gap:10px}
+  .level{padding:20px 10px}
+  .price{font-size:24px}
+  .community{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
-<div class="layout">
 
-<aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="logo">🐙</div>
-    <div>
-      <strong>GOOD OCTOPUS</strong>
-      <small>Member Dashboard</small>
-    </div>
-  </div>
-
-  <div class="menu-label">MEMBER MENU</div>
-  <nav class="nav">
-    <a href="#overview" class="active"><span class="nav-icon">⌂</span>Overview</a>
-    <a href="#profile"><span class="nav-icon">◉</span>My Profile</a>
-    <a href="#donor"><span class="nav-icon">◎</span>Donor Account</a>
-    <a href="#contributions"><span class="nav-icon">▤</span>Contributions</a>
-    <a href="#referrals"><span class="nav-icon">♧</span>Referrals</a>
-    <a href="#rewards"><span class="nav-icon">$</span>Referral Rewards</a>
-    <a href="#payments"><span class="nav-icon">▣</span>Payment History</a>
-    <a href="#appreciation"><span class="nav-icon">🎁</span>Appreciation</a>
-    <a href="#settings"><span class="nav-icon">⚙</span>Settings</a>
-    <a href="#help"><span class="nav-icon">?</span>Help & Support</a>
+<header>
+  <div class="brand">🐙 GOOD <span>OCTOPUS</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#donors">Donor Accounts</a>
+    <a href="#about">About</a>
+    <a href="#" id="memberAccess">Member Access</a>
   </nav>
-
-  <div class="support" id="help">
-    <strong>🐙 Need Help?</strong>
-    <p>We're here to help you with your member account.</p>
-    <button onclick="window.location.href='mailto:support@goodoctopus.net'">Get Support</button>
-  </div>
-</aside>
-
-<div class="main">
-
-<header class="topbar">
-  <div class="top-left">
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-    <input class="search" type="search" placeholder="Search..." aria-label="Search dashboard">
-  </div>
-  <div class="top-right">
-    <span class="top-icon">♧<i class="dot"></i></span>
-    <span class="top-icon">✉<i class="dot"></i></span>
-    <div class="user-mini">
-      <div class="avatar" id="topAvatar">M</div>
-      <div><strong id="topName">Member</strong><small>Member</small></div>
-    </div>
-  </div>
 </header>
 
-<main class="content" id="overview">
-
-<div class="title-row">
-  <div>
-    <h1>Member Dashboard</h1>
-    <p class="subtitle" id="welcomeText">Welcome to your Good Octopus overview.</p>
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Good things happen when we connect.</h1>
+    <p>A community built around voluntary contributions, connection and appreciation.</p>
+    <button class="btn" onclick="document.getElementById('donors').scrollIntoView({behavior:'smooth'})">
+      Explore Donor Accounts
+    </button>
   </div>
-  <button class="primary-btn" onclick="document.getElementById('referrals').scrollIntoView({behavior:'smooth'})">Refer & Earn $5</button>
-</div>
-
-<!-- STATISTICS -->
-<section class="stats">
-  <div class="card stat-card">
-    <div class="stat-icon teal">▣</div>
-    <div><small>Available Balance</small><h2>—</h2><p>Awaiting verified records</p></div>
-  </div>
-  <div class="card stat-card">
-    <div class="stat-icon green">↗</div>
-    <div><small>Verified Contributions</small><h2>—</h2><p>Total verified</p></div>
-  </div>
-  <div class="card stat-card">
-    <div class="stat-icon purple">♧</div>
-    <div><small>People Referred</small><h2>—</h2><p>Awaiting referral setup</p></div>
-  </div>
-  <div class="card stat-card">
-    <div class="stat-icon orange">🎁</div>
-    <div><small>Appreciation Received</small><h2>—</h2><p>Verified records only</p></div>
-  </div>
+  <div class="octopus">🐙</div>
 </section>
 
-<!-- PROFILE AND DONOR ACCOUNT -->
-<section class="middle">
-
-<div class="card" id="profile">
-  <div class="card-heading">
-    <h3>My Profile</h3>
-    <a href="#settings" class="small-link">Settings</a>
+<section id="donors">
+  <div class="section-title">
+    <h2>Donor Accounts</h2>
+    <p>Explore our voluntary contribution levels.</p>
   </div>
-  <div class="profile-row">
-    <div class="profile-avatar" id="profileAvatar">M</div>
-    <div>
-      <strong id="profileName">Member</strong>
-      <p id="profileEmail">Loading account...</p>
-      <span class="pill">Registered</span>
+
+  <div class="levels">
+    <div class="level">
+      <h3>Basic</h3>
+      <div class="price">$10</div>
+      <p>Basic donor level.</p>
+    </div>
+    <div class="level">
+      <h3>Standard</h3>
+      <div class="price">$50</div>
+      <p>Standard donor level.</p>
+    </div>
+    <div class="level">
+      <h3>Elite</h3>
+      <div class="price">$100</div>
+      <p>Elite donor level.</p>
+    </div>
+    <div class="level">
+      <h3>Premium</h3>
+      <div class="price">$1,000</div>
+      <p>Premium donor level.</p>
     </div>
   </div>
-  <div class="details">
-    <div><small>Registration Date</small><strong id="registrationDate">Not available</strong></div>
-    <div><small>Account Status</small><strong>Pending setup</strong></div>
-  </div>
-</div>
 
-<div class="card" id="donor">
-  <div class="card-heading">
-    <h3>My Donor Account</h3>
-    <span class="pill">Level not selected</span>
+  <div class="notice">
+    Contributions are voluntary. They are not investments and do not guarantee financial returns or rewards.
   </div>
-  <div class="amount">—</div>
-  <div class="muted">Verified contribution amount</div>
-  <p class="muted" style="margin-top:20px">Account Activation Status</p>
-  <span class="pill">Pending setup</span>
-  <div class="progress"><span></span></div>
-  <p class="muted">Progress information will appear after account setup.</p>
-  <button class="full-btn" onclick="alert('Donor account upgrades are not available yet.')">Upgrade Options</button>
-</div>
-
 </section>
 
-<!-- REFERRALS, REWARDS, PAYMENTS -->
-<section class="bottom">
-
-<div class="card" id="referrals">
-  <div class="card-heading"><h3>My Referrals</h3><span>♧</span></div>
-  <p class="muted">Your personal referral link</p>
-  <div class="referral-box">
-    <span id="referralLink">Referral link not yet available</span>
-    <button class="copy-btn" id="copyLink" disabled>Copy</button>
+<section class="about" id="about">
+  <div class="section-title">
+    <h2>About Good Octopus</h2>
+    <p>We are building a welcoming community where people can participate, connect and support one another.</p>
   </div>
-  <p class="muted">Referral Code</p>
-  <div class="code-text">Not yet assigned</div>
-  <div class="details">
-    <div><small>Total Referred</small><strong>—</strong></div>
-    <div><small>Successful</small><strong>—</strong></div>
-  </div>
-</div>
 
-<div class="card" id="rewards">
-  <div class="card-heading"><h3>Referral Rewards</h3><span>$</span></div>
-  <p class="muted">$5 per successful, verified referral. Rewards require verification and approval.</p>
-  <div class="reward-row">
-    <span class="reward-name"><i class="reward-dot" style="background:#e89a42"></i>Pending Rewards</span>
-    <strong>—</strong>
-  </div>
-  <div class="reward-row">
-    <span class="reward-name"><i class="reward-dot" style="background:#15966b"></i>Approved Rewards</span>
-    <strong>—</strong>
-  </div>
-  <div class="reward-row">
-    <span class="reward-name"><i class="reward-dot" style="background:#12a4c7"></i>Available Balance</span>
-    <strong>—</strong>
-  </div>
-  <div class="reward-row">
-    <span class="reward-name"><i class="reward-dot" style="background:#9aa7ae"></i>Paid Rewards</span>
-    <strong>—</strong>
-  </div>
-  <p class="empty">Reward information will appear after the referral system is connected.</p>
-</div>
-
-<div class="card" id="payments">
-  <div class="card-heading"><h3>Payment History</h3></div>
-  <div class="empty">No verified payment records available yet.</div>
-  <div class="empty">Your verified contributions and approved transactions will appear here.</div>
-  <a href="#payments" class="small-link">View All Transactions →</a>
-</div>
-
-</section>
-
-<!-- CONTRIBUTIONS -->
-<section class="card" id="contributions" style="margin-bottom:20px">
-  <div class="card-heading"><h3>My Contributions</h3></div>
-  <p class="empty">Your contribution history will appear here after payments have been independently verified.</p>
-</section>
-
-<!-- APPRECIATION -->
-<section class="card appreciation" id="appreciation">
-  <div class="card-heading"><h3>Appreciation</h3><span>🎁</span></div>
-  <div class="appreciation-content">
-    <div><small>Appreciation Received</small><strong>—</strong></div>
-    <div><small>Gift or Amount</small><strong>No records available</strong></div>
-    <div><small>Date Received</small><strong>—</strong></div>
-  </div>
-  <p class="empty">Appreciation is discretionary and is never guaranteed.</p>
-</section>
-
-<!-- SETTINGS -->
-<section class="card" id="settings">
-  <div class="card-heading"><h3>Account Settings</h3></div>
-  <div class="settings-grid">
-    <div>
-      <a href="#" id="changePassword">Change Password</a>
-      <a href="#" id="updateProfile">Update Profile Details</a>
+  <div class="community">
+    <div class="community-card">
+      <h3>Donor Community</h3>
+      <p>A place for members to participate and connect.</p>
     </div>
-    <div>
-      <a href="#help">Contact Support</a>
-      <a href="#help">Frequently Asked Questions</a>
-      <a href="#help">Report a Problem</a>
+    <div class="community-card">
+      <h3>Referrals</h3>
+      <p>Eligible referrals may qualify for rewards after verification and approval.</p>
+    </div>
+    <div class="community-card">
+      <h3>Appreciation</h3>
+      <p>Discretionary appreciation is never guaranteed.</p>
     </div>
   </div>
-  <button class="full-btn" id="logoutButton">Logout</button>
 </section>
-
-<p class="empty">Dashboard information is displayed from available account records. Financial balances, payments and rewards will only appear after secure database verification.</p>
+</main>
 
 <footer>
-  GOOD OCTOPUS<br>
-  Connection. Community. Appreciation.<br><br>
-  © 2026 GOOD OCTOPUS. All rights reserved.
+  <div class="brand" style="color:white">🐙 GOOD OCTOPUS</div>
+  <p>Connection. Community. Appreciation.</p>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#donors">Donor Accounts</a>
+    <a href="#about">About</a>
+    <a href="#" id="footerAccess">Member Access</a>
+  </div>
+  <p>© 2026 GOOD OCTOPUS. All rights reserved.</p>
 </footer>
 
-</main>
-</div>
+<!-- MEMBER ACCESS -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-box">
+    <button class="close" id="closeAuth" aria-label="Close">&times;</button>
+
+    <div id="loginPanel">
+      <h2>Welcome Back</h2>
+      <p>Log in to your GOOD OCTOPUS member account.</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email Address</label>
+        <input id="loginEmail" type="email" autocomplete="email" required>
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+
+        <a href="#" class="auth-link" id="resetPassword">Forgot password?</a>
+        <button class="btn" id="loginBtn" type="submit">Log In</button>
+      </form>
+
+      <div class="auth-message" id="loginMessage" role="status"></div>
+      <div class="auth-switch">
+        Don't have an account? <a href="#" id="showRegister">Create Account</a>
+      </div>
+    </div>
+
+    <div id="registerPanel" class="hidden">
+      <h2>Create Your Account</h2>
+      <p>Join the GOOD OCTOPUS community.</p>
+
+      <form id="registerForm">
+        <label for="regName">Full Name</label>
+        <input id="regName" type="text" autocomplete="name" required>
+
+        <label for="regEmail">Email Address</label>
+        <input id="regEmail" type="email" autocomplete="email" required>
+
+        <label for="regPassword">Password</label>
+        <input id="regPassword" type="password" minlength="6" autocomplete="new-password" required>
+
+        <label for="regConfirm">Confirm Password</label>
+        <input id="regConfirm" type="password" minlength="6" autocomplete="new-password" required>
+
+        <button class="btn" id="registerBtn" type="submit">Create Account</button>
+      </form>
+
+      <div class="auth-message" id="registerMessage" role="status"></div>
+      <div class="auth-switch">
+        Already registered? <a href="#" id="showLogin">Log In</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
   getAuth,
-  onAuthStateChanged,
-  signOut,
-  sendPasswordResetEmail
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+  sendPasswordResetEmail,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -519,71 +297,148 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("authOverlay");
+const loginPanel = document.getElementById("loginPanel");
+const registerPanel = document.getElementById("registerPanel");
 
-document.getElementById("menuToggle").addEventListener("click", () => {
-  sidebar.classList.toggle("open");
+function openLogin(){
+  overlay.classList.add("show");
+  loginPanel.classList.remove("hidden");
+  registerPanel.classList.add("hidden");
+}
+
+function openRegister(){
+  overlay.classList.add("show");
+  registerPanel.classList.remove("hidden");
+  loginPanel.classList.add("hidden");
+}
+
+document.getElementById("memberAccess").addEventListener("click", event => {
+  event.preventDefault();
+  openLogin();
 });
 
-document.querySelectorAll(".nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    sidebar.classList.remove("open");
-    document.querySelectorAll(".nav a").forEach(item => item.classList.remove("active"));
-    link.classList.add("active");
-  });
+document.getElementById("footerAccess").addEventListener("click", event => {
+  event.preventDefault();
+  openLogin();
 });
 
-onAuthStateChanged(auth, user => {
-  if (!user) {
-    window.location.replace("index.html");
+document.getElementById("closeAuth").addEventListener("click", () => {
+  overlay.classList.remove("show");
+});
+
+overlay.addEventListener("click", event => {
+  if(event.target === overlay) overlay.classList.remove("show");
+});
+
+document.getElementById("showRegister").addEventListener("click", event => {
+  event.preventDefault();
+  openRegister();
+});
+
+document.getElementById("showLogin").addEventListener("click", event => {
+  event.preventDefault();
+  openLogin();
+});
+
+function showMessage(id, message, success=false){
+  const element = document.getElementById(id);
+  element.textContent = message;
+  element.classList.toggle("success", success);
+}
+
+function friendlyError(error){
+  const messages = {
+    "auth/email-already-in-use":"This email already has an account. Please log in.",
+    "auth/invalid-email":"Please enter a valid email address.",
+    "auth/weak-password":"Your password must be at least 6 characters.",
+    "auth/invalid-credential":"Email or password is incorrect.",
+    "auth/user-not-found":"No account was found with this email.",
+    "auth/wrong-password":"Email or password is incorrect.",
+    "auth/too-many-requests":"Too many attempts. Please try again later.",
+    "auth/network-request-failed":"Network problem. Check your internet connection."
+  };
+  return messages[error.code] || "Something went wrong. Please try again.";
+}
+
+/* REGISTER */
+document.getElementById("registerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("regConfirm").value;
+  const button = document.getElementById("registerBtn");
+
+  if(password !== confirm){
+    showMessage("registerMessage","Your passwords do not match.");
     return;
   }
 
-  const name = user.displayName || user.email?.split("@")[0] || "Member";
-  const email = user.email || "";
+  button.disabled = true;
+  button.textContent = "Creating account...";
+  showMessage("registerMessage","");
 
-  document.getElementById("topName").textContent = name;
-  document.getElementById("profileName").textContent = name;
-  document.getElementById("profileEmail").textContent = email;
-  document.getElementById("welcomeText").textContent =
-    `Welcome back, ${name}! Here's your Good Octopus overview.`;
-
-  const initial = name.charAt(0).toUpperCase();
-  document.getElementById("topAvatar").textContent = initial;
-  document.getElementById("profileAvatar").textContent = initial;
-
-  if (user.metadata.creationTime) {
-    document.getElementById("registrationDate").textContent =
-      new Date(user.metadata.creationTime).toLocaleDateString();
+  try{
+    const result = await createUserWithEmailAndPassword(auth,email,password);
+    await updateProfile(result.user,{displayName:name});
+    window.location.replace("dashboard.html");
+  }catch(error){
+    showMessage("registerMessage",friendlyError(error));
+    button.disabled = false;
+    button.textContent = "Create Account";
   }
 });
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    window.location.replace("index.html");
-  } catch (error) {
-    alert("Unable to log out. Please try again.");
-  }
-});
-
-document.getElementById("changePassword").addEventListener("click", async event => {
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
-  const user = auth.currentUser;
-  if (!user?.email) return;
 
-  try {
-    await sendPasswordResetEmail(auth, user.email);
-    alert("Password reset instructions have been sent to your email.");
-  } catch (error) {
-    alert("Unable to send password reset email. Please try again.");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const button = document.getElementById("loginBtn");
+
+  button.disabled = true;
+  button.textContent = "Logging in...";
+  showMessage("loginMessage","");
+
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    window.location.replace("dashboard.html");
+  }catch(error){
+    showMessage("loginMessage",friendlyError(error));
+    button.disabled = false;
+    button.textContent = "Log In";
   }
 });
 
-document.getElementById("updateProfile").addEventListener("click", event => {
+/* PASSWORD RESET */
+document.getElementById("resetPassword").addEventListener("click", async event => {
   event.preventDefault();
-  alert("Profile editing will be available when profile management is connected.");
+
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if(!email){
+    showMessage("loginMessage","Enter your email address first.");
+    return;
+  }
+
+  try{
+    await sendPasswordResetEmail(auth,email);
+    showMessage("loginMessage","If an account exists for this email, password reset instructions have been sent.",true);
+  }catch(error){
+    showMessage("loginMessage",friendlyError(error));
+  }
+});
+
+/* EXISTING SIGNED-IN MEMBERS */
+onAuthStateChanged(auth,user => {
+  if(user){
+    window.location.replace("dashboard.html");
+  }
 });
 </script>
+
 </body>
 </html>
