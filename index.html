@@ -4,267 +4,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOOD OCTOPUS | AI</title>
+<title>Good Octopus | Member Dashboard</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#12344a;background:#f5fbff;line-height:1.6}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:white;flex-wrap:wrap;gap:12px}
-.logo{font-size:22px;font-weight:800;color:#087da8}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:#31566b;text-decoration:none;font-size:14px}
-.hero{padding:65px 7%;text-align:center;color:white;background:linear-gradient(135deg,#063b68,#078bb5)}
-.hero h1{font-size:clamp(36px,7vw,58px);line-height:1.15;margin-bottom:18px}
-.hero p{max-width:650px;margin:0 auto 25px;color:#e2f6ff}
-.octopus{font-size:85px;margin-bottom:15px}
-.btn,button{border:0;border-radius:28px;padding:13px 23px;background:#087da8;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
-.hero .btn{background:white;color:#087da8}
-section{padding:55px 7%;text-align:center}
-h2{color:#07577e;font-size:29px;margin-bottom:12px}
-.intro{max-width:680px;margin:0 auto 30px;color:#587184}
-.cards,.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:28px}
-.card,.feature,.dash-card{background:white;padding:25px 18px;border-radius:17px;box-shadow:0 7px 24px #0a456018}
-.card h3,.feature h3{color:#087da8}
-.price{font-size:30px;font-weight:bold;margin:12px}
-.blue{background:#e7f6fc}
-.notice{font-size:13px;color:#718594;margin-top:22px}
-.auth-area{max-width:440px;margin:25px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 7px 24px #0a456018}
-.auth-area input{width:100%;padding:13px;margin:8px 0;border:1px solid #cbdce5;border-radius:9px;font-size:16px}
-.auth-area button{width:100%;margin-top:12px}
-.auth-area p{margin-top:12px;font-size:14px}
-.auth-area a{color:#087da8}
-#message{margin-top:15px;font-size:14px;overflow-wrap:anywhere}
-.hidden{display:none!important}
-#dashboard{background:#eaf6fb;min-height:70vh}
-.dash-wrap{max-width:1000px;margin:25px auto;text-align:left}
-.dash-top{background:linear-gradient(135deg,#063b68,#078bb5);color:white;padding:25px;border-radius:18px}
-.dash-top h2{color:white}
-.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:20px}
-.dash-card h3{color:#087da8;margin-bottom:8px}
-.dash-card p{font-size:14px;color:#587184}
-.status{display:inline-block;background:#fff0d5;color:#805300;padding:5px 12px;border-radius:20px;font-size:13px;margin-top:8px}
-.dash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.dash-actions button{width:auto}
-footer{background:#073b60;color:white;text-align:center;padding:30px}
-footer a{color:#bcecff;margin:0 9px;text-decoration:none}
-@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:55px 6%}section{padding:45px 6%}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#202b38}
+header{background:#fff;padding:20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#173c4a}
+main{max-width:1000px;margin:35px auto;padding:20px}
+.card{background:white;padding:24px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 15px #00000008}
+h1{font-size:27px}
+h2{font-size:19px}
+p{color:#667580;line-height:1.6}
+input{width:100%;padding:14px;margin:8px 0 15px;border:1px solid #ddd;border-radius:8px;font-size:16px}
+button{background:#174b59;color:white;border:0;padding:14px 20px;border-radius:8px;font-size:15px;cursor:pointer;width:100%;margin-top:8px}
+button.secondary{background:#eaf0f2;color:#174b59}
+button.logout{background:#f1eeee;color:#a33;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.amount{font-size:25px;font-weight:bold;color:#174b59}
+#dashboard,#auth,#loading{display:none}
+small{color:#a33}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">GOOD OCTOPUS</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#accounts">Donor Accounts</a>
-<a href="#about">About</a>
-<a href="#account">Member Access</a>
-</nav>
+<div class="logo">🐙 GOOD OCTOPUS</div>
+<button class="logout" id="logoutBtn" style="display:none">Sign out</button>
 </header>
 
 <main>
-<div class="hero" id="home">
-<div class="octopus">🐙</div>
-<h1>Good things happen<br>when we connect.</h1>
-<p>A community built around voluntary contributions, connection and appreciation.</p>
-<a class="btn" href="#accounts">Explore Donor Accounts</a>
+
+<div id="loading" class="card">
+<p>Checking your account...</p>
 </div>
 
-<section id="accounts">
+<section id="auth">
+<div class="card">
+<h1>Welcome to Good Octopus</h1>
+<p>Connect, contribute and grow together.</p>
+
+<div id="loginBox">
+<h2>Member Login</h2>
+<form id="loginForm">
+<input type="email" id="loginEmail" placeholder="Email address" required>
+<input type="password" id="loginPassword" placeholder="Password" required>
+<button type="submit">Log In</button>
+</form>
+<p>New member?</p>
+<button class="secondary" id="showRegister">Create Account</button>
+</div>
+
+<div id="registerBox" style="display:none">
+<h2>Create Your Account</h2>
+<form id="registerForm">
+<input type="text" id="registerName" placeholder="Full name" required>
+<input type="email" id="registerEmail" placeholder="Email address" required>
+<input type="password" id="registerPassword" placeholder="Password (minimum 6 characters)" minlength="6" required>
+<button type="submit">Sign Up</button>
+</form>
+<button class="secondary" id="showLogin">Already registered? Log In</button>
+</div>
+
+<p id="message"></p>
+</div>
+</section>
+
+<section id="dashboard">
+<div class="card">
+<h1>Welcome back! 🐙</h1>
+<p>Your Good Octopus member dashboard.</p>
+<p id="memberEmail"></p>
+</div>
+
+<div class="card">
+<h2>Member Overview</h2>
+<p>Your account is successfully signed in.</p>
+<div class="grid">
+<div class="card">
+<p>Account status</p>
+<div class="amount">Active</div>
+</div>
+<div class="card">
+<p>Membership</p>
+<div class="amount">Member</div>
+</div>
+</div>
+</div>
+
+<div class="card">
 <h2>Donor Accounts</h2>
-<p class="intro">Explore our voluntary contribution levels.</p>
-<div class="cards">
-<div class="card"><h3>Basic</h3><div class="price">$10</div><p>Basic donor level.</p></div>
-<div class="card"><h3>Standard</h3><div class="price">$50</div><p>Standard donor level.</p></div>
-<div class="card"><h3>Elite</h3><div class="price">$100</div><p>Elite donor level.</p></div>
-<div class="card"><h3>Premium</h3><div class="price">$1,000</div><p>Premium donor level.</p></div>
+<p>Explore our voluntary contribution levels.</p>
+<div class="grid">
+<div class="card"><h2>Basic</h2><div class="amount">$10</div></div>
+<div class="card"><h2>Supporter</h2><div class="amount">$50</div></div>
+<div class="card"><h2>Contributor</h2><div class="amount">$100</div></div>
+<div class="card"><h2>Champion</h2><div class="amount">$1,000</div></div>
 </div>
-<p class="notice">Contributions are voluntary. They are not investments and do not guarantee financial returns or rewards.</p>
-</section>
+</div>
 
-<section class="blue" id="about">
-<h2>About Good Octopus</h2>
-<p class="intro">We are building a welcoming community where people can participate, connect and support one another.</p>
-</section>
-
-<section>
-<h2>Our Community</h2>
-<div class="features">
-<div class="feature"><h3>Donor Community</h3><p>A place for members to participate and connect.</p></div>
-<div class="feature"><h3>Referrals</h3><p>Eligible referrals may qualify for rewards after verification and approval.</p></div>
-<div class="feature"><h3>Appreciation</h3><p>Discretionary appreciation is never guaranteed.</p></div>
+<div class="card">
+<h2>Good things happen when we connect.</h2>
+<p>Thank you for being part of the Good Octopus community.</p>
 </div>
 </section>
 
-<section class="blue" id="account">
-<h2>Member Access</h2>
-<p class="intro">Create your account or sign in to continue.</p>
-<div class="auth-area">
-<div id="registerForm">
-<h3>Create an account</h3>
-<input id="regName" type="text" placeholder="Username" autocomplete="username">
-<input id="regEmail" type="email" placeholder="Email address" autocomplete="email">
-<input id="regPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password">
-<input id="regConfirm" type="password" placeholder="Confirm password" autocomplete="new-password">
-<button id="registerBtn">Create account</button>
-<p>Already registered? <a href="#" id="showLogin">Login</a></p>
-</div>
-<div id="loginForm" class="hidden">
-<h3>Welcome back</h3>
-<input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
-<input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-<button id="loginBtn">Login</button>
-<p><a href="#" id="resetPassword">Forgot password?</a></p>
-<p>New here? <a href="#" id="showRegister">Create an account</a></p>
-</div>
-<p id="message" role="status"></p>
-</div>
-</section>
-
-<section id="dashboard" class="hidden">
-<div class="dash-wrap">
-<div class="dash-top">
-<h2>Member Dashboard</h2>
-<p>Welcome, <strong id="dashName">Member</strong></p>
-<p id="dashEmail"></p>
-<span class="status">Account setup pending</span>
-<div class="dash-actions">
-<button id="logoutBtn">Logout</button>
-</div>
-</div>
-<div class="dash-grid">
-<div class="dash-card">
-<h3>My Donor Account</h3>
-<p>Donor level: Not selected</p>
-<p>Account status: Pending setup</p>
-</div>
-<div class="dash-card">
-<h3>My Contributions</h3>
-<p>No verified contributions recorded yet.</p>
-</div>
-<div class="dash-card">
-<h3>Referral Page</h3>
-<p>Your referral link will appear here after referral setup.</p>
-</div>
-<div class="dash-card">
-<h3>Referral Rewards</h3>
-<p>No verified rewards recorded yet.</p>
-</div>
-<div class="dash-card">
-<h3>Payment History</h3>
-<p>No payment records available yet.</p>
-</div>
-<div class="dash-card">
-<h3>Appreciation History</h3>
-<p>No appreciation records available yet.</p>
-</div>
-</div>
-<p class="notice">Dashboard information is being connected to the database. No payments or rewards can be processed yet.</p>
-</div>
-</section>
 </main>
-
-<footer>
-<div class="logo" style="color:white">GOOD OCTOPUS</div>
-<p>Connection. Community. Appreciation.</p>
-<p style="margin:12px">
-<a href="#home">Home</a>
-<a href="#accounts">Donor Accounts</a>
-<a href="#about">About</a>
-<a href="#account">Member Access</a>
-</p>
-<p class="notice" style="color:#c5dce8">© 2026 GOOD OCTOPUS. All rights reserved.</p>
-</footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, sendPasswordResetEmail,
- signOut, onAuthStateChanged, updateProfile
+getAuth,
+onAuthStateChanged,
+setPersistence,
+browserLocalPersistence,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+signOut,
+updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
- authDomain: "goodoctopus-e2913.firebaseapp.com",
- projectId: "goodoctopus-e2913",
- storageBucket: "goodoctopus-e2913.firebasestorage.app",
- messagingSenderId: "425015517012",
- appId: "1:425015517012:web:86be37889c0d6a860872c1",
- measurementId: "G-5HWBERMSSS"
+apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
+authDomain: "goodoctopus-e2913.firebaseapp.com",
+projectId: "goodoctopus-e2913",
+storageBucket: "goodoctopus-e2913.firebasestorage.app",
+messagingSenderId: "425015517012",
+appId: "1:425015517012:web:86be37889c0d6a860872c1",
+measurementId: "G-5HWBERMSSS"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const $ = id => document.getElementById(id);
-const message = text => $("message").textContent = text;
 
-function showForm(form) {
- $("registerForm").classList.toggle("hidden",form !== "register");
- $("loginForm").classList.toggle("hidden",form !== "login");
- message("");
+const loading = document.getElementById("loading");
+const authSection = document.getElementById("auth");
+const dashboard = document.getElementById("dashboard");
+const logoutBtn = document.getElementById("logoutBtn");
+const message = document.getElementById("message");
+
+await setPersistence(auth, browserLocalPersistence);
+
+function showDashboard(user) {
+loading.style.display = "none";
+authSection.style.display = "none";
+dashboard.style.display = "block";
+logoutBtn.style.display = "block";
+document.getElementById("memberEmail").textContent = user.email;
 }
 
-$("showLogin").onclick = e => {e.preventDefault();showForm("login")};
-$("showRegister").onclick = e => {e.preventDefault();showForm("register")};
+function showLogin() {
+loading.style.display = "none";
+dashboard.style.display = "none";
+authSection.style.display = "block";
+logoutBtn.style.display = "none";
+}
 
-$("registerBtn").onclick = async () => {
- const name=$("regName").value.trim();
- const email=$("regEmail").value.trim();
- const password=$("regPassword").value;
- const confirm=$("regConfirm").value;
- if(!name||!email||!password||!confirm)return message("Please complete every field.");
- if(password.length<6)return message("Password must contain at least 6 characters.");
- if(password!==confirm)return message("Passwords do not match.");
- $("registerBtn").disabled=true;
- message("Creating your account...");
- try{
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  await updateProfile(result.user,{displayName:name});
-  message("Account created successfully!");
- }catch(error){message(error.message)}
- finally{$("registerBtn").disabled=false}
-};
-
-$("loginBtn").onclick = async () => {
- const email=$("loginEmail").value.trim();
- const password=$("loginPassword").value;
- if(!email||!password)return message("Enter your email and password.");
- $("loginBtn").disabled=true;
- message("Signing in...");
- try{
-  await signInWithEmailAndPassword(auth,email,password);
-  message("Login successful!");
- }catch(error){message(error.message)}
- finally{$("loginBtn").disabled=false}
-};
-
-$("resetPassword").onclick = async e => {
- e.preventDefault();
- const email=$("loginEmail").value.trim();
- if(!email)return message("Enter your email address first.");
- try{
-  await sendPasswordResetEmail(auth,email);
-  message("Password reset email sent. Check your inbox.");
- }catch(error){message(error.message)}
-};
-
-$("logoutBtn").onclick = async () => {
- try{await signOut(auth)}
- catch(error){alert(error.message)}
-};
-
-onAuthStateChanged(auth,user=>{
- if(user){
-  $("account").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("dashName").textContent=user.displayName||"Member";
-  $("dashEmail").textContent=user.email||"";
- }else{
-  $("dashboard").classList.add("hidden");
-  $("account").classList.remove("hidden");
-  showForm("register");
- }
+onAuthStateChanged(auth, (user) => {
+if (user) {
+showDashboard(user);
+} else {
+showLogin();
+}
 });
+
+document.getElementById("showRegister").onclick = () => {
+document.getElementById("loginBox").style.display = "none";
+document.getElementById("registerBox").style.display = "block";
+message.textContent = "";
+};
+
+document.getElementById("showLogin").onclick = () => {
+document.getElementById("registerBox").style.display = "none";
+document.getElementById("loginBox").style.display = "block";
+message.textContent = "";
+};
+
+document.getElementById("loginForm").onsubmit = async (e) => {
+e.preventDefault();
+message.textContent = "Signing in...";
+try {
+await signInWithEmailAndPassword(
+auth,
+document.getElementById("loginEmail").value,
+document.getElementById("loginPassword").value
+);
+message.textContent = "";
+} catch (error) {
+message.textContent = error.message;
+}
+};
+
+document.getElementById("registerForm").onsubmit = async (e) => {
+e.preventDefault();
+message.textContent = "Creating account...";
+try {
+const credential = await createUserWithEmailAndPassword(
+auth,
+document.getElementById("registerEmail").value,
+document.getElementById("registerPassword").value
+);
+
+await updateProfile(credential.user, {
+displayName: document.getElementById("registerName").value
+});
+
+message.textContent = "";
+} catch (error) {
+message.textContent = error.message;
+}
+};
+
+logoutBtn.onclick = async () => {
+await signOut(auth);
+};
 </script>
 </body>
 </html>
