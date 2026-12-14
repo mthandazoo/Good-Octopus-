@@ -1,223 +1,772 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Good Octopus | Member Dashboard</title>
+<title>GOOD OCTOPUS | Good Things Happen When We Connect</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#202b38}
-header{background:#fff;padding:20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:bold;color:#173c4a}
-main{max-width:1000px;margin:35px auto;padding:20px}
-.card{background:white;padding:24px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 15px #00000008}
-h1{font-size:27px}
-h2{font-size:19px}
-p{color:#667580;line-height:1.6}
-input{width:100%;padding:14px;margin:8px 0 15px;border:1px solid #ddd;border-radius:8px;font-size:16px}
-button{background:#174b59;color:white;border:0;padding:14px 20px;border-radius:8px;font-size:15px;cursor:pointer;width:100%;margin-top:8px}
-button.secondary{background:#eaf0f2;color:#174b59}
-button.logout{background:#f1eeee;color:#a33;width:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.amount{font-size:25px;font-weight:bold;color:#174b59}
-#dashboard,#auth,#loading{display:none}
-small{color:#a33}
+  :root {
+    --deep-ocean: #021b33;
+    --mid-ocean: #064273;
+    --bright-ocean: #0c7bb3;
+    --aqua-glow: #38bdf8;
+    --pink-octo: #ff6b9d;
+    --pink-octo-light: #ff9ebb;
+    --pink-octo-dark: #d94177;
+    --glass-bg: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.24);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #075985 0%, #03396c 35%, #022447 70%, #011429 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== ANIMATED OCEAN BACKGROUND ===== */
+  .ocean-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Sun rays from surface */
+  .sun-rays {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 75%;
+    background: repeating-linear-gradient(
+      105deg,
+      rgba(125, 211, 252, 0.08) 0px,
+      rgba(125, 211, 252, 0.08) 40px,
+      transparent 40px,
+      transparent 110px
+    );
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    animation: shimmerRays 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes shimmerRays {
+    0% { transform: skewX(-4deg) translateX(-15px); opacity: 0.65; }
+    100% { transform: skewX(4deg) translateX(15px); opacity: 1; }
+  }
+
+  /* Rising Bubbles */
+  .bubbles span {
+    position: absolute;
+    bottom: -60px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(186,230,253,0.15));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    animation: riseBubble linear infinite;
+  }
+
+  .bubbles span:nth-child(1) { left: 8%; width: 14px; height: 14px; animation-duration: 11s; animation-delay: 0s; }
+  .bubbles span:nth-child(2) { left: 20%; width: 22px; height: 22px; animation-duration: 15s; animation-delay: 2s; }
+  .bubbles span:nth-child(3) { left: 35%; width: 10px; height: 10px; animation-duration: 9s; animation-delay: 4s; }
+  .bubbles span:nth-child(4) { left: 50%; width: 18px; height: 18px; animation-duration: 13s; animation-delay: 1s; }
+  .bubbles span:nth-child(5) { left: 65%; width: 26px; height: 26px; animation-duration: 17s; animation-delay: 3s; }
+  .bubbles span:nth-child(6) { left: 78%; width: 12px; height: 12px; animation-duration: 10s; animation-delay: 5s; }
+  .bubbles span:nth-child(7) { left: 88%; width: 20px; height: 20px; animation-duration: 14s; animation-delay: 2.5s; }
+  .bubbles span:nth-child(8) { left: 44%; width: 8px; height: 8px; animation-duration: 8s; animation-delay: 6s; }
+
+  @keyframes riseBubble {
+    0% {
+      transform: translateY(0) translateX(0) scale(0.8);
+      opacity: 0;
+    }
+    15% { opacity: 0.75; }
+    50% { transform: translateY(-50vh) translateX(18px) scale(1); }
+    85% { opacity: 0.6; }
+    100% {
+      transform: translateY(-110vh) translateX(-14px) scale(1.1);
+      opacity: 0;
+    }
+  }
+
+  /* Swimming Fish */
+  .fish {
+    position: absolute;
+    opacity: 0.35;
+    animation: swimRight linear infinite;
+  }
+
+  .fish-1 { top: 24%; left: -80px; width: 46px; animation-duration: 24s; }
+  .fish-2 { top: 56%; left: -120px; width: 34px; animation-duration: 19s; animation-delay: 6s; }
+  .fish-3 { top: 72%; right: -90px; width: 42px; animation: swimLeft 26s linear infinite 3s; }
+
+  @keyframes swimRight {
+    0% { transform: translateX(-80px) translateY(0px); }
+    25% { transform: translateX(30vw) translateY(-10px); }
+    50% { transform: translateX(60vw) translateY(8px); }
+    75% { transform: translateX(90vw) translateY(-6px); }
+    100% { transform: translateX(115vw) translateY(0px); }
+  }
+
+  @keyframes swimLeft {
+    0% { transform: translateX(80px) scaleX(-1) translateY(0px); }
+    50% { transform: translateX(-55vw) scaleX(-1) translateY(-12px); }
+    100% { transform: translateX(-115vw) scaleX(-1) translateY(4px); }
+  }
+
+  /* Seafloor Kelp */
+  .seafloor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+  }
+
+  .kelp {
+    position: absolute;
+    bottom: -10px;
+    transform-origin: bottom center;
+    animation: swayKelp 5s ease-in-out infinite alternate;
+    opacity: 0.45;
+  }
+
+  @keyframes swayKelp {
+    0% { transform: rotate(-6deg); }
+    100% { transform: rotate(6deg); }
+  }
+
+  /* ===== NAVIGATION HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(2, 27, 51, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 14px 18px;
+  }
+
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.4px;
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-octo-light), var(--pink-octo-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(255, 107, 157, 0.45);
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-links a.text-link {
+    color: #bae6fd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .nav-links a.text-link:hover {
+    color: #ffffff;
+  }
+
+  .dashboard-btn {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+  }
+
+  .dashboard-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.55);
+  }
+
+  /* Secondary mobile sub-nav */
+  .sub-nav {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sub-nav a {
+    color: #e0f2fe;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (min-width: 720px) {
+    .sub-nav { display: none; }
+  }
+  @media (max-width: 719px) {
+    .nav-links a.text-link { display: none; }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 18px 80px;
+  }
+
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    padding: 20px 10px 36px;
+  }
+
+  /* Animated Pink Octopus */
+  .octopus-wrap {
+    width: 165px;
+    height: 165px;
+    margin: 0 auto 18px;
+    position: relative;
+    animation: floatOctopus 4.2s ease-in-out infinite;
+    filter: drop-shadow(0 16px 28px rgba(255, 107, 157, 0.35));
+  }
+
+  @keyframes floatOctopus {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+
+  .tentacle {
+    transform-origin: top center;
+    animation: waveTentacle 3s ease-in-out infinite alternate;
+  }
+  .tentacle-2 { animation-delay: 0.4s; }
+  .tentacle-3 { animation-delay: 0.8s; }
+  .tentacle-4 { animation-delay: 1.2s; }
+
+  @keyframes waveTentacle {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(6deg); }
+  }
+
+  .pill-tag {
+    display: inline-block;
+    background: rgba(255, 107, 157, 0.2);
+    border: 1px solid rgba(255, 158, 187, 0.45);
+    color: #ffd1e0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero p.subtitle {
+    font-size: clamp(16px, 3.5vw, 19px);
+    color: #bae6fd;
+    max-width: 620px;
+    margin: 0 auto 26px;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink-octo), var(--pink-octo-dark));
+    color: #fff;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 107, 157, 0.4);
+    transition: transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: var(--glass-bg);
+    color: #fff;
+    border: 1px solid var(--glass-border);
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* Glass Cards */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(1, 20, 41, 0.35);
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .pillar-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .pillar-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .pillar-item h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: #ffffff;
+  }
+
+  .pillar-item p {
+    font-size: 14px;
+    color: #bae6fd;
+    line-height: 1.5;
+  }
+
+  /* Donor Accounts Section */
+  .section-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .section-header h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .section-header p {
+    color: #bae6fd;
+    font-size: 15px;
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .tier-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pink-octo-light);
+  }
+
+  .tier-card.featured {
+    border: 2px solid var(--pink-octo);
+    background: linear-gradient(180deg, rgba(255,107,157,0.22) 0%, rgba(6,66,115,0.4) 100%);
+  }
+
+  .tier-badge {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pink-octo);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+
+  .tier-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e0f2fe;
+    margin-bottom: 8px;
+  }
+
+  .tier-price {
+    font-size: 36px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .tier-note {
+    font-size: 13px;
+    color: #bae6fd;
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+
+  .tier-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .tier-btn:hover {
+    background: var(--pink-octo);
+    border-color: var(--pink-octo);
+  }
+
+  /* Notice Box */
+  .notice-box {
+    background: rgba(2, 27, 51, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #bae6fd;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 24px 16px 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #bae6fd;
+    font-size: 13px;
+  }
+
+  footer .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  footer a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* ===== SIGN UP / LOGIN MODAL ===== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(1, 16, 33, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: linear-gradient(180deg, #073b66 0%, #032240 100%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 26px 22px;
+    position: relative;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    animation: popModal 0.25s ease-out;
+  }
+
+  @keyframes popModal {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .modal-card h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .modal-card p.modal-sub {
+    font-size: 14px;
+    color: #bae6fd;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .modal-card input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+  }
+
+  .modal-card input::placeholder {
+    color: #bae6fd;
+  }
+
+  .modal-card input:focus {
+    border-color: var(--pink-octo-light);
+  }
+
+  .modal-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--pink-octo), var(--pink-octo-dark));
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  .modal-switch {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: #e0f2fe;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .link-reset {
+    display: block;
+    text-align: right;
+    color: #7dd3fc;
+    font-size: 13px;
+    margin: -4px 0 12px;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    width: 100%;
+  }
+
+  #authMessage {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+    color: #ffd1e0;
+    min-height: 20px;
+  }
 </style>
 </head>
 <body>
 
+<!-- ANIMATED OCEAN BACKGROUND -->
+<div class="ocean-scene" aria-hidden="true">
+  <div class="sun-rays"></div>
+
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Swimming Fish SVGs -->
+  <svg class="fish fish-1" viewBox="0 0 64 32" fill="#7dd3fc">
+    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
+  </svg>
+  <svg class="fish fish-2" viewBox="0 0 64 32" fill="#bae6fd">
+    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
+  </svg>
+  <svg class="fish fish-3" viewBox="0 0 64 32" fill="#38bdf8">
+    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
+  </svg>
+
+  <!-- Underwater Plants -->
+  <div class="seafloor">
+    <svg class="kelp" style="left:6%; width:42px; height:110px;" viewBox="0 0 40 110">
+      <path d="M20 110 C10 85, 30 65, 18 40 C8 20, 25 10, 20 0" stroke="#0ea5e9" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="kelp" style="left:14%; width:34px; height:85px; animation-delay:1s;" viewBox="0 0 40 110">
+      <path d="M20 110 C30 85, 10 65, 22 40 C30 20, 15 10, 20 0" stroke="#38bdf8" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="kelp" style="right:8%; width:44px; height:115px; animation-delay:0.5s;" viewBox="0 0 40 110">
+      <path d="M20 110 C10 85, 30 65, 18 40 C8 20, 25 10, 20 0" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="kelp" style="right:17%; width:32px; height:80px; animation-delay:1.5s;" viewBox="0 0 40 110">
+      <path d="M20 110 C30 85, 10 65, 22 40 C30 20, 15 10, 20 0" stroke="#7dd3fc" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<!-- TOP NAVIGATION -->
 <header>
-<div class="logo">🐙 GOOD OCTOPUS</div>
-<button class="logout" id="logoutBtn" style="display:none">Sign out</button>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-badge">
+        <!-- Mini Pink Octopus Icon -->
+        <svg width="22" height="22" viewBox="0 0 64 64">
+          <circle cx="32" cy="24" r="16" fill="#fff"/>
+          <circle cx="26" cy="23" r="2.5" fill="#021b33"/>
+          <circle cx="38" cy="23" r="2.5" fill="#021b33"/>
+          <path d="M18 36 Q14 50 10 52 M26 38 Q24 52 22 54 M38 38 Q40 52 42 54 M46 36 Q50 50 54 52" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span>GOOD OCTOPUS</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="text-link">Home</a>
+      <a href="#donor-accounts" class="text-link">Donor Accounts</a>
+      <a href="about.html" class="text-link">About</a>
+      <a href="terms.html" class="text-link">Terms</a>
+      <button class="dashboard-btn" id="topDashboardBtn">Dashboard</button>
+    </nav>
+  </div>
+
+  <!-- Mobile Quick Links -->
+  <div class="sub-nav">
+    <a href="#donor-accounts">Donor Accounts</a>
+    <a href="about.html">About</a>
+    <a href="terms.html">Terms</a>
+  </div>
 </header>
 
 <main>
+  <!-- HERO SECTION WITH ANIMATED PINK OCTOPUS -->
+  <section class="hero">
+    <div class="octopus-wrap">
+      <svg viewBox="0 0 200 200" width="100%" height="100%">
+        <defs>
+          <radialGradient id="octoHead" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffb3cc"/>
+            <stop offset="55%" stop-color="#ff6b9d"/>
+            <stop offset="100%" stop-color="#d94177"/>
+          </radialGradient>
+        </defs>
 
-<div id="loading" class="card">
-<p>Checking your account...</p>
-</div>
+        <!-- Back Tentacles -->
+        <path class="tentacle tentacle-2" d="M62 115 C45 140, 30 165, 44 176 C52 182, 62 166, 72 132" fill="#d94177"/>
+        <path class="tentacle tentacle-3" d="M138 115 C155 140, 170 165, 156 176 C148 182, 138 166, 128 132" fill="#d94177"/>
 
-<section id="auth">
-<div class="card">
-<h1>Welcome to Good Octopus</h1>
-<p>Connect, contribute and grow together.</p>
-
-<div id="loginBox">
-<h2>Member Login</h2>
-<form id="loginForm">
-<input type="email" id="loginEmail" placeholder="Email address" required>
-<input type="password" id="loginPassword" placeholder="Password" required>
-<button type="submit">Log In</button>
-</form>
-<p>New member?</p>
-<button class="secondary" id="showRegister">Create Account</button>
-</div>
-
-<div id="registerBox" style="display:none">
-<h2>Create Your Account</h2>
-<form id="registerForm">
-<input type="text" id="registerName" placeholder="Full name" required>
-<input type="email" id="registerEmail" placeholder="Email address" required>
-<input type="password" id="registerPassword" placeholder="Password (minimum 6 characters)" minlength="6" required>
-<button type="submit">Sign Up</button>
-</form>
-<button class="secondary" id="showLogin">Already registered? Log In</button>
-</div>
-
-<p id="message"></p>
-</div>
-</section>
-
-<section id="dashboard">
-<div class="card">
-<h1>Welcome back! 🐙</h1>
-<p>Your Good Octopus member dashboard.</p>
-<p id="memberEmail"></p>
-</div>
-
-<div class="card">
-<h2>Member Overview</h2>
-<p>Your account is successfully signed in.</p>
-<div class="grid">
-<div class="card">
-<p>Account status</p>
-<div class="amount">Active</div>
-</div>
-<div class="card">
-<p>Membership</p>
-<div class="amount">Member</div>
-</div>
-</div>
-</div>
-
-<div class="card">
-<h2>Donor Accounts</h2>
-<p>Explore our voluntary contribution levels.</p>
-<div class="grid">
-<div class="card"><h2>Basic</h2><div class="amount">$10</div></div>
-<div class="card"><h2>Supporter</h2><div class="amount">$50</div></div>
-<div class="card"><h2>Contributor</h2><div class="amount">$100</div></div>
-<div class="card"><h2>Champion</h2><div class="amount">$1,000</div></div>
-</div>
-</div>
-
-<div class="card">
-<h2>Good things happen when we connect.</h2>
-<p>Thank you for being part of the Good Octopus community.</p>
-</div>
-</section>
-
-</main>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
-import {
-getAuth,
-onAuthStateChanged,
-setPersistence,
-browserLocalPersistence,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-signOut,
-updateProfile
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
-const firebaseConfig = {
-apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
-authDomain: "goodoctopus-e2913.firebaseapp.com",
-projectId: "goodoctopus-e2913",
-storageBucket: "goodoctopus-e2913.firebasestorage.app",
-messagingSenderId: "425015517012",
-appId: "1:425015517012:web:86be37889c0d6a860872c1",
-measurementId: "G-5HWBERMSSS"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-const loading = document.getElementById("loading");
-const authSection = document.getElementById("auth");
-const dashboard = document.getElementById("dashboard");
-const logoutBtn = document.getElementById("logoutBtn");
-const message = document.getElementById("message");
-
-await setPersistence(auth, browserLocalPersistence);
-
-function showDashboard(user) {
-loading.style.display = "none";
-authSection.style.display = "none";
-dashboard.style.display = "block";
-logoutBtn.style.display = "block";
-document.getElementById("memberEmail").textContent = user.email;
-}
-
-function showLogin() {
-loading.style.display = "none";
-dashboard.style.display = "none";
-authSection.style.display = "block";
-logoutBtn.style.display = "none";
-}
-
-onAuthStateChanged(auth, (user) => {
-if (user) {
-showDashboard(user);
-} else {
-showLogin();
-}
-});
-
-document.getElementById("showRegister").onclick = () => {
-document.getElementById("loginBox").style.display = "none";
-document.getElementById("registerBox").style.display = "block";
-message.textContent = "";
-};
-
-document.getElementById("showLogin").onclick = () => {
-document.getElementById("registerBox").style.display = "none";
-document.getElementById("loginBox").style.display = "block";
-message.textContent = "";
-};
-
-document.getElementById("loginForm").onsubmit = async (e) => {
-e.preventDefault();
-message.textContent = "Signing in...";
-try {
-await signInWithEmailAndPassword(
-auth,
-document.getElementById("loginEmail").value,
-document.getElementById("loginPassword").value
-);
-message.textContent = "";
-} catch (error) {
-message.textContent = error.message;
-}
-};
-
-document.getElementById("registerForm").onsubmit = async (e) => {
-e.preventDefault();
-message.textContent = "Creating account...";
-try {
-const credential = await createUserWithEmailAndPassword(
-auth,
-document.getElementById("registerEmail").value,
-document.getElementById("registerPassword").value
-);
-
-await updateProfile(credential.user, {
-displayName: document.getElementById("registerName").value
-});
-
-message.textContent = "";
-} catch (error) {
-message.textContent = error.message;
-}
-};
-
-logoutBtn.onclick = async () => {
-await signOut(auth);
-};
-</script>
-</body>
-</html>
+        <!-- Front Waving Tentacles -->
+        <path class="tentacle tentacle-1" d="M54 108 C26 122, 14 148, 28 158 C38 164, 48 144, 66 122" fill="url(#octoHead)"/>
+        <path class="tentacle tentacle-2" d="M78 122 C68 152, 62 180, 76 186 C86 190, 90 164, 94 126" fill="url(#octoHead)"/>
+        <path class="tentacle tentacle-3" d="M122 122 C132 152, 138 180, 124 186 C114 190, 110 164, 106 126" fill="url(#octoHead)"/>
+        <path class="tentacle tentacle-4" d="M146 108 C174 122, 186 148, 172 158 C162 
