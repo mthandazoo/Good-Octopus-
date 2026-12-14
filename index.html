@@ -45,59 +45,119 @@
     overflow: hidden;
   }
 
+  /* Rolling Top Ocean Waves */
+  .ocean-waves {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    opacity: 0.45;
+  }
+
+  .wave-layer {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 200%;
+    height: 140px;
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+  }
+
+  .wave-1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C300,110 400,0 600,50 C800,100 900,10 1200,40 L1200,0 L0,0 Z' fill='%2338bdf8' fill-opacity='0.35'/%3E%3C/svg%3E");
+    animation: driftWave 12s linear infinite;
+  }
+
+  .wave-2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C250,0 450,110 600,45 C750,-10 950,90 1200,60 L1200,0 L0,0 Z' fill='%237dd3fc' fill-opacity='0.25'/%3E%3C/svg%3E");
+    animation: driftWaveReverse 17s linear infinite;
+  }
+
+  @keyframes driftWave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes driftWaveReverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
   /* Sun rays from surface */
   .sun-rays {
     position: absolute;
     top: -10%;
     left: -10%;
     width: 120%;
-    height: 75%;
+    height: 80%;
     background: repeating-linear-gradient(
       105deg,
-      rgba(125, 211, 252, 0.08) 0px,
-      rgba(125, 211, 252, 0.08) 40px,
-      transparent 40px,
-      transparent 110px
+      rgba(125, 211, 252, 0.09) 0px,
+      rgba(125, 211, 252, 0.09) 42px,
+      transparent 42px,
+      transparent 112px
     );
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
-    animation: shimmerRays 9s ease-in-out infinite alternate;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent);
+    animation: shimmerRays 8s ease-in-out infinite alternate;
   }
 
   @keyframes shimmerRays {
-    0% { transform: skewX(-4deg) translateX(-15px); opacity: 0.65; }
-    100% { transform: skewX(4deg) translateX(15px); opacity: 1; }
+    0% { transform: skewX(-5deg) translateX(-18px); opacity: 0.6; }
+    100% { transform: skewX(5deg) translateX(18px); opacity: 1; }
+  }
+
+  /* Underwater Caustic Glow Pulse */
+  .water-glow {
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    top: -20%;
+    left: -20%;
+    background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.14), transparent 50%),
+                radial-gradient(circle at 75% 65%, rgba(14, 165, 233, 0.12), transparent 55%);
+    animation: pulseWater 11s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseWater {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.08) translate(-2%, 2%); }
   }
 
   /* Rising Bubbles */
   .bubbles span {
     position: absolute;
     bottom: -60px;
-    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(186,230,253,0.15));
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(186,230,253,0.18));
+    border: 1px solid rgba(255, 255, 255, 0.38);
     border-radius: 50%;
     animation: riseBubble linear infinite;
   }
 
-  .bubbles span:nth-child(1) { left: 8%; width: 14px; height: 14px; animation-duration: 11s; animation-delay: 0s; }
-  .bubbles span:nth-child(2) { left: 20%; width: 22px; height: 22px; animation-duration: 15s; animation-delay: 2s; }
-  .bubbles span:nth-child(3) { left: 35%; width: 10px; height: 10px; animation-duration: 9s; animation-delay: 4s; }
-  .bubbles span:nth-child(4) { left: 50%; width: 18px; height: 18px; animation-duration: 13s; animation-delay: 1s; }
-  .bubbles span:nth-child(5) { left: 65%; width: 26px; height: 26px; animation-duration: 17s; animation-delay: 3s; }
-  .bubbles span:nth-child(6) { left: 78%; width: 12px; height: 12px; animation-duration: 10s; animation-delay: 5s; }
-  .bubbles span:nth-child(7) { left: 88%; width: 20px; height: 20px; animation-duration: 14s; animation-delay: 2.5s; }
-  .bubbles span:nth-child(8) { left: 44%; width: 8px; height: 8px; animation-duration: 8s; animation-delay: 6s; }
+  .bubbles span:nth-child(1) { left: 6%; width: 14px; height: 14px; animation-duration: 10s; animation-delay: 0s; }
+  .bubbles span:nth-child(2) { left: 18%; width: 22px; height: 22px; animation-duration: 14s; animation-delay: 2s; }
+  .bubbles span:nth-child(3) { left: 32%; width: 10px; height: 10px; animation-duration: 8.5s; animation-delay: 3.5s; }
+  .bubbles span:nth-child(4) { left: 48%; width: 18px; height: 18px; animation-duration: 12s; animation-delay: 1s; }
+  .bubbles span:nth-child(5) { left: 62%; width: 26px; height: 26px; animation-duration: 16s; animation-delay: 2.8s; }
+  .bubbles span:nth-child(6) { left: 75%; width: 12px; height: 12px; animation-duration: 9.5s; animation-delay: 4.5s; }
+  .bubbles span:nth-child(7) { left: 86%; width: 20px; height: 20px; animation-duration: 13s; animation-delay: 2s; }
+  .bubbles span:nth-child(8) { left: 42%; width: 9px; height: 9px; animation-duration: 7.5s; animation-delay: 5s; }
+  .bubbles span:nth-child(9) { left: 93%; width: 15px; height: 15px; animation-duration: 11s; animation-delay: 1.5s; }
+  .bubbles span:nth-child(10) { left: 12%; width: 11px; height: 11px; animation-duration: 9s; animation-delay: 6s; }
 
   @keyframes riseBubble {
     0% {
       transform: translateY(0) translateX(0) scale(0.8);
       opacity: 0;
     }
-    15% { opacity: 0.75; }
-    50% { transform: translateY(-50vh) translateX(18px) scale(1); }
-    85% { opacity: 0.6; }
+    15% { opacity: 0.8; }
+    50% { transform: translateY(-50vh) translateX(20px) scale(1); }
+    85% { opacity: 0.65; }
     100% {
-      transform: translateY(-110vh) translateX(-14px) scale(1.1);
+      transform: translateY(-110vh) translateX(-16px) scale(1.12);
       opacity: 0;
     }
   }
@@ -105,13 +165,14 @@
   /* Swimming Fish */
   .fish {
     position: absolute;
-    opacity: 0.35;
+    opacity: 0.38;
     animation: swimRight linear infinite;
   }
 
-  .fish-1 { top: 24%; left: -80px; width: 46px; animation-duration: 24s; }
-  .fish-2 { top: 56%; left: -120px; width: 34px; animation-duration: 19s; animation-delay: 6s; }
-  .fish-3 { top: 72%; right: -90px; width: 42px; animation: swimLeft 26s linear infinite 3s; }
+  .fish-1 { top: 22%; left: -80px; width: 46px; animation-duration: 23s; }
+  .fish-2 { top: 54%; left: -120px; width: 34px; animation-duration: 18s; animation-delay: 5s; }
+  .fish-3 { top: 72%; right: -90px; width: 42px; animation: swimLeft 25s linear infinite 3s; }
+  .fish-4 { top: 38%; right: -70px; width: 28px; animation: swimLeft 20s linear infinite 9s; }
 
   @keyframes swimRight {
     0% { transform: translateX(-80px) translateY(0px); }
@@ -133,7 +194,7 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 120px;
+    height: 130px;
     overflow: hidden;
   }
 
@@ -141,13 +202,13 @@
     position: absolute;
     bottom: -10px;
     transform-origin: bottom center;
-    animation: swayKelp 5s ease-in-out infinite alternate;
-    opacity: 0.45;
+    animation: swayKelp 4.8s ease-in-out infinite alternate;
+    opacity: 0.48;
   }
 
   @keyframes swayKelp {
-    0% { transform: rotate(-6deg); }
-    100% { transform: rotate(6deg); }
+    0% { transform: rotate(-7deg); }
+    100% { transform: rotate(7deg); }
   }
 
   /* ===== NAVIGATION HEADER ===== */
@@ -155,7 +216,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(2, 27, 51, 0.78);
+    background: rgba(2, 27, 51, 0.8);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--glass-border);
@@ -367,6 +428,32 @@
     backdrop-filter: blur(8px);
     text-decoration: none;
     display: inline-block;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-about {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.38));
+    color: #ffffff;
+    border: 1px solid rgba(125, 211, 252, 0.55);
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-about:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
   }
 
   /* Glass Cards */
@@ -519,6 +606,35 @@
     font-size: 13px;
     color: #bae6fd;
     line-height: 1.6;
+  }
+
+  /* Bottom Action Links (About Us & Terms and Conditions) */
+  .bottom-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .btn-terms {
+    background: rgba(2, 27, 51, 0.72);
+    color: #e0f2fe;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  }
+
+  .btn-terms:hover {
+    transform: translateY(-2px);
+    background: rgba(12, 123, 179, 0.35);
+    border-color: #ffffff;
+    color: #ffffff;
   }
 
   /* Footer */
@@ -680,11 +796,19 @@
 
 <!-- ANIMATED OCEAN BACKGROUND -->
 <div class="ocean-scene" aria-hidden="true">
+  <div class="water-glow"></div>
+
+  <div class="ocean-waves">
+    <div class="wave-layer wave-1"></div>
+    <div class="wave-layer wave-2"></div>
+  </div>
+
   <div class="sun-rays"></div>
 
   <div class="bubbles">
     <span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span>
+    <span></span><span></span>
   </div>
 
   <!-- Swimming Fish SVGs -->
@@ -692,81 +816,4 @@
     <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
   </svg>
   <svg class="fish fish-2" viewBox="0 0 64 32" fill="#bae6fd">
-    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
-  </svg>
-  <svg class="fish fish-3" viewBox="0 0 64 32" fill="#38bdf8">
-    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
-  </svg>
-
-  <!-- Underwater Plants -->
-  <div class="seafloor">
-    <svg class="kelp" style="left:6%; width:42px; height:110px;" viewBox="0 0 40 110">
-      <path d="M20 110 C10 85, 30 65, 18 40 C8 20, 25 10, 20 0" stroke="#0ea5e9" stroke-width="6" fill="none" stroke-linecap="round"/>
-    </svg>
-    <svg class="kelp" style="left:14%; width:34px; height:85px; animation-delay:1s;" viewBox="0 0 40 110">
-      <path d="M20 110 C30 85, 10 65, 22 40 C30 20, 15 10, 20 0" stroke="#38bdf8" stroke-width="5" fill="none" stroke-linecap="round"/>
-    </svg>
-    <svg class="kelp" style="right:8%; width:44px; height:115px; animation-delay:0.5s;" viewBox="0 0 40 110">
-      <path d="M20 110 C10 85, 30 65, 18 40 C8 20, 25 10, 20 0" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round"/>
-    </svg>
-    <svg class="kelp" style="right:17%; width:32px; height:80px; animation-delay:1.5s;" viewBox="0 0 40 110">
-      <path d="M20 110 C30 85, 10 65, 22 40 C30 20, 15 10, 20 0" stroke="#7dd3fc" stroke-width="5" fill="none" stroke-linecap="round"/>
-    </svg>
-  </div>
-</div>
-
-<!-- TOP NAVIGATION -->
-<header>
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <div class="brand-badge">
-        <!-- Mini Pink Octopus Icon -->
-        <svg width="22" height="22" viewBox="0 0 64 64">
-          <circle cx="32" cy="24" r="16" fill="#fff"/>
-          <circle cx="26" cy="23" r="2.5" fill="#021b33"/>
-          <circle cx="38" cy="23" r="2.5" fill="#021b33"/>
-          <path d="M18 36 Q14 50 10 52 M26 38 Q24 52 22 54 M38 38 Q40 52 42 54 M46 36 Q50 50 54 52" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
-        </svg>
-      </div>
-      <span>GOOD OCTOPUS</span>
-    </a>
-
-    <nav class="nav-links">
-      <a href="index.html" class="text-link">Home</a>
-      <a href="#donor-accounts" class="text-link">Donor Accounts</a>
-      <a href="about.html" class="text-link">About</a>
-      <a href="terms.html" class="text-link">Terms</a>
-      <button class="dashboard-btn" id="topDashboardBtn">Dashboard</button>
-    </nav>
-  </div>
-
-  <!-- Mobile Quick Links -->
-  <div class="sub-nav">
-    <a href="#donor-accounts">Donor Accounts</a>
-    <a href="about.html">About</a>
-    <a href="terms.html">Terms</a>
-  </div>
-</header>
-
-<main>
-  <!-- HERO SECTION WITH ANIMATED PINK OCTOPUS -->
-  <section class="hero">
-    <div class="octopus-wrap">
-      <svg viewBox="0 0 200 200" width="100%" height="100%">
-        <defs>
-          <radialGradient id="octoHead" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffb3cc"/>
-            <stop offset="55%" stop-color="#ff6b9d"/>
-            <stop offset="100%" stop-color="#d94177"/>
-          </radialGradient>
-        </defs>
-
-        <!-- Back Tentacles -->
-        <path class="tentacle tentacle-2" d="M62 115 C45 140, 30 165, 44 176 C52 182, 62 166, 72 132" fill="#d94177"/>
-        <path class="tentacle tentacle-3" d="M138 115 C155 140, 170 165, 156 176 C148 182, 138 166, 128 132" fill="#d94177"/>
-
-        <!-- Front Waving Tentacles -->
-        <path class="tentacle tentacle-1" d="M54 108 C26 122, 14 148, 28 158 C38 164, 48 144, 66 122" fill="url(#octoHead)"/>
-        <path class="tentacle tentacle-2" d="M78 122 C68 152, 62 180, 76 186 C86 190, 90 164, 94 126" fill="url(#octoHead)"/>
-        <path class="tentacle tentacle-3" d="M122 122 C132 152, 138 180, 124 186 C114 190, 110 164, 106 126" fill="url(#octoHead)"/>
-        <path class="tentacle tentacle-4" d="M146 108 C174 122, 186 148, 172 158 C162
+    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-
