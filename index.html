@@ -22,7 +22,7 @@ section{padding:55px 7%;text-align:center}
 h2{color:#07577e;font-size:29px;margin-bottom:12px}
 .intro{max-width:680px;margin:0 auto 30px;color:#587184}
 .cards,.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:28px}
-.card,.feature{background:white;padding:25px 18px;border-radius:17px;box-shadow:0 7px 24px #0a456018}
+.card,.feature,.dash-card{background:white;padding:25px 18px;border-radius:17px;box-shadow:0 7px 24px #0a456018}
 .card h3,.feature h3{color:#087da8}
 .price{font-size:30px;font-weight:bold;margin:12px}
 .blue{background:#e7f6fc}
@@ -33,9 +33,19 @@ h2{color:#07577e;font-size:29px;margin-bottom:12px}
 .auth-area p{margin-top:12px;font-size:14px}
 .auth-area a{color:#087da8}
 #message{margin-top:15px;font-size:14px;overflow-wrap:anywhere}
+.hidden{display:none!important}
+#dashboard{background:#eaf6fb;min-height:70vh}
+.dash-wrap{max-width:1000px;margin:25px auto;text-align:left}
+.dash-top{background:linear-gradient(135deg,#063b68,#078bb5);color:white;padding:25px;border-radius:18px}
+.dash-top h2{color:white}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:20px}
+.dash-card h3{color:#087da8;margin-bottom:8px}
+.dash-card p{font-size:14px;color:#587184}
+.status{display:inline-block;background:#fff0d5;color:#805300;padding:5px 12px;border-radius:20px;font-size:13px;margin-top:8px}
+.dash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.dash-actions button{width:auto}
 footer{background:#073b60;color:white;text-align:center;padding:30px}
 footer a{color:#bcecff;margin:0 9px;text-decoration:none}
-.hidden{display:none}
 @media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:55px 6%}section{padding:45px 6%}}
 </style>
 </head>
@@ -47,7 +57,7 @@ footer a{color:#bcecff;margin:0 9px;text-decoration:none}
 <a href="#home">Home</a>
 <a href="#accounts">Donor Accounts</a>
 <a href="#about">About</a>
-<a href="#account">Login / Register</a>
+<a href="#account">Member Access</a>
 </nav>
 </header>
 
@@ -88,7 +98,6 @@ footer a{color:#bcecff;margin:0 9px;text-decoration:none}
 <section class="blue" id="account">
 <h2>Member Access</h2>
 <p class="intro">Create your account or sign in to continue.</p>
-
 <div class="auth-area">
 <div id="registerForm">
 <h3>Create an account</h3>
@@ -99,7 +108,6 @@ footer a{color:#bcecff;margin:0 9px;text-decoration:none}
 <button id="registerBtn">Create account</button>
 <p>Already registered? <a href="#" id="showLogin">Login</a></p>
 </div>
-
 <div id="loginForm" class="hidden">
 <h3>Welcome back</h3>
 <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
@@ -108,14 +116,49 @@ footer a{color:#bcecff;margin:0 9px;text-decoration:none}
 <p><a href="#" id="resetPassword">Forgot password?</a></p>
 <p>New here? <a href="#" id="showRegister">Create an account</a></p>
 </div>
+<p id="message" role="status"></p>
+</div>
+</section>
 
-<div id="memberArea" class="hidden">
-<h3>You're signed in!</h3>
-<p id="memberEmail"></p>
+<section id="dashboard" class="hidden">
+<div class="dash-wrap">
+<div class="dash-top">
+<h2>Member Dashboard</h2>
+<p>Welcome, <strong id="dashName">Member</strong></p>
+<p id="dashEmail"></p>
+<span class="status">Account setup pending</span>
+<div class="dash-actions">
 <button id="logoutBtn">Logout</button>
 </div>
-
-<p id="message" role="status"></p>
+</div>
+<div class="dash-grid">
+<div class="dash-card">
+<h3>My Donor Account</h3>
+<p>Donor level: Not selected</p>
+<p>Account status: Pending setup</p>
+</div>
+<div class="dash-card">
+<h3>My Contributions</h3>
+<p>No verified contributions recorded yet.</p>
+</div>
+<div class="dash-card">
+<h3>Referral Page</h3>
+<p>Your referral link will appear here after referral setup.</p>
+</div>
+<div class="dash-card">
+<h3>Referral Rewards</h3>
+<p>No verified rewards recorded yet.</p>
+</div>
+<div class="dash-card">
+<h3>Payment History</h3>
+<p>No payment records available yet.</p>
+</div>
+<div class="dash-card">
+<h3>Appreciation History</h3>
+<p>No appreciation records available yet.</p>
+</div>
+</div>
+<p class="notice">Dashboard information is being connected to the database. No payments or rewards can be processed yet.</p>
 </div>
 </section>
 </main>
@@ -135,13 +178,9 @@ footer a{color:#bcecff;margin:0 9px;text-decoration:none}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- sendPasswordResetEmail,
- signOut,
- onAuthStateChanged,
- updateProfile
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, sendPasswordResetEmail,
+ signOut, onAuthStateChanged, updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -156,14 +195,12 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
 const $ = id => document.getElementById(id);
 const message = text => $("message").textContent = text;
 
 function showForm(form) {
  $("registerForm").classList.toggle("hidden",form !== "register");
  $("loginForm").classList.toggle("hidden",form !== "login");
- $("memberArea").classList.add("hidden");
  message("");
 }
 
@@ -171,78 +208,61 @@ $("showLogin").onclick = e => {e.preventDefault();showForm("login")};
 $("showRegister").onclick = e => {e.preventDefault();showForm("register")};
 
 $("registerBtn").onclick = async () => {
- const name = $("regName").value.trim();
- const email = $("regEmail").value.trim();
- const password = $("regPassword").value;
- const confirm = $("regConfirm").value;
-
- if(!name || !email || !password || !confirm) return message("Please complete every field.");
- if(password.length < 6) return message("Password must contain at least 6 characters.");
- if(password !== confirm) return message("Passwords do not match.");
-
- $("registerBtn").disabled = true;
+ const name=$("regName").value.trim();
+ const email=$("regEmail").value.trim();
+ const password=$("regPassword").value;
+ const confirm=$("regConfirm").value;
+ if(!name||!email||!password||!confirm)return message("Please complete every field.");
+ if(password.length<6)return message("Password must contain at least 6 characters.");
+ if(password!==confirm)return message("Passwords do not match.");
+ $("registerBtn").disabled=true;
  message("Creating your account...");
-
- try {
-  const result = await createUserWithEmailAndPassword(auth,email,password);
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
   await updateProfile(result.user,{displayName:name});
   message("Account created successfully!");
- } catch(error) {
-  message(error.message);
- } finally {
-  $("registerBtn").disabled = false;
- }
+ }catch(error){message(error.message)}
+ finally{$("registerBtn").disabled=false}
 };
 
 $("loginBtn").onclick = async () => {
- const email = $("loginEmail").value.trim();
- const password = $("loginPassword").value;
- if(!email || !password) return message("Enter your email and password.");
-
- $("loginBtn").disabled = true;
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
+ if(!email||!password)return message("Enter your email and password.");
+ $("loginBtn").disabled=true;
  message("Signing in...");
-
- try {
+ try{
   await signInWithEmailAndPassword(auth,email,password);
   message("Login successful!");
- } catch(error) {
-  message(error.message);
- } finally {
-  $("loginBtn").disabled = false;
- }
+ }catch(error){message(error.message)}
+ finally{$("loginBtn").disabled=false}
 };
 
 $("resetPassword").onclick = async e => {
  e.preventDefault();
- const email = $("loginEmail").value.trim();
- if(!email) return message("Enter your email address first.");
-
- try {
+ const email=$("loginEmail").value.trim();
+ if(!email)return message("Enter your email address first.");
+ try{
   await sendPasswordResetEmail(auth,email);
   message("Password reset email sent. Check your inbox.");
- } catch(error) {
-  message(error.message);
- }
+ }catch(error){message(error.message)}
 };
 
 $("logoutBtn").onclick = async () => {
- try {
-  await signOut(auth);
-  showForm("login");
- } catch(error) {
-  message(error.message);
- }
+ try{await signOut(auth)}
+ catch(error){alert(error.message)}
 };
 
-onAuthStateChanged(auth,user => {
- if(user) {
-  $("registerForm").classList.add("hidden");
-  $("loginForm").classList.add("hidden");
-  $("memberArea").classList.remove("hidden");
-  $("memberEmail").textContent = user.email;
- } else {
-  $("memberArea").classList.add("hidden");
-  $("registerForm").classList.remove("hidden");
+onAuthStateChanged(auth,user=>{
+ if(user){
+  $("account").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("dashName").textContent=user.displayName||"Member";
+  $("dashEmail").textContent=user.email||"";
+ }else{
+  $("dashboard").classList.add("hidden");
+  $("account").classList.remove("hidden");
+  showForm("register");
  }
 });
 </script>
